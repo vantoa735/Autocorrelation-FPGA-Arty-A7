@@ -1,0 +1,51 @@
+#-----------------------------------------------------------
+# Vivado v2022.1 (64-bit)
+# SW Build 3526262 on Mon Apr 18 15:48:16 MDT 2022
+# IP Build 3524634 on Mon Apr 18 20:55:01 MDT 2022
+# Start of session at: Thu Dec 24 14:57:50 2026
+# Process ID: 19504
+# Current directory: D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent22520 D:\dot2ki1nam4\ttcs2\baocao\build\verify_arty35\autocorr_verify.xpr
+# Log file: D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35/vivado.log
+# Journal file: D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35\vivado.jou
+# Running On: DESKTOP-35CCONM, OS: Windows, CPU Frequency: 2611 MHz, CPU Physical cores: 8, Host memory: 16837 MB
+#-----------------------------------------------------------
+start_gui
+open_project D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35/autocorr_verify.xpr
+update_compile_order -fileset sources_1
+source D:/dot2ki1nam4/ttcs2/baocao/scripts/create_project.tcl
+update_compile_order -fileset sources_1
+launch_simulation
+source tb_autocorr_top.tcl
+run all
+launch_runs synth_1
+wait_on_run synth_1
+launch_runs impl_1
+wait_on_run impl_1
+launch_runs impl_1 -to_step write_bitstream
+wait_on_run impl_1
+open_hw_manager
+connect_hw_server -allow_non_jtag
+disconnect_hw_server localhost:3121
+connect_hw_server -allow_non_jtag
+disconnect_hw_server localhost:3121
+connect_hw_server -allow_non_jtag
+disconnect_hw_server localhost:3121
+connect_hw_server -allow_non_jtag
+disconnect_hw_server localhost:3121
+connect_hw_server -allow_non_jtag
+disconnect_hw_server localhost:3121
+connect_hw_server -allow_non_jtag
+open_hw_target
+current_hw_device [get_hw_devices xc7a35t_0]
+refresh_hw_device -update_hw_probes false [lindex [get_hw_devices xc7a35t_0] 0]
+set_property PROBES.FILE {} [get_hw_devices xc7a35t_0]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7a35t_0]
+set_property PROGRAM.FILE {D:/dot2ki1nam4/ttcs2/baocao/build/vivado_arty35/autocorr_arty35.runs/impl_1/autocorr_top.bit} [get_hw_devices xc7a35t_0]
+program_hw_devices [get_hw_devices xc7a35t_0]
+refresh_hw_device [lindex [get_hw_devices xc7a35t_0] 0]
+set_property PROBES.FILE {} [get_hw_devices xc7a35t_0]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7a35t_0]
+set_property PROGRAM.FILE {D:/dot2ki1nam4/ttcs2/baocao/build/vivado_arty35/autocorr_arty35.runs/impl_1/autocorr_top.bit} [get_hw_devices xc7a35t_0]
+program_hw_devices [get_hw_devices xc7a35t_0]
+refresh_hw_device [lindex [get_hw_devices xc7a35t_0] 0]

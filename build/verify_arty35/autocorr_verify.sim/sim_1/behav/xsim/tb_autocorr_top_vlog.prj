@@ -1,0 +1,12 @@
+# compile verilog/system verilog design source files
+sv xil_defaultlib  \
+"../../../../../../rtl/autocorr_top.sv" \
+"../../../../../../rtl/uart_rx.sv" \
+"../../../../../../rtl/uart_tx.sv" \
+"../../../../../../tb/tb_autocorr_top.sv" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

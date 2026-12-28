@@ -1,0 +1,25 @@
+
+# Vivado temporary files
+.Xil/
+**/.Xil/
+**/.cache/
+**/.gen/
+**/.runs/
+**/.sim/
+**/.hw/
+**/ip_user_files/
+
+# Vivado temporary logs
+*.jou
+*.str
+*.wdb
+*.vcd
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Windows
+Thumbs.db
+Desktop.ini

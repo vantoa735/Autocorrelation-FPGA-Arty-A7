@@ -1,0 +1,100 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.1 (win64) Build 3526262 Mon Apr 18 15:48:16 MDT 2022
+| Date         : Fri Dec 11 22:10:55 2026
+| Host         : DESKTOP-35CCONM running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file autocorr_top_control_sets_placed.rpt
+| Design       : autocorr_top
+| Device       : xc7a35ti
+-----------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    22 |
+|    Minimum number of control sets                        |    22 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    87 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    22 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |     1 |
+| >= 6 to < 8        |     0 |
+| >= 8 to < 10       |    10 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     1 |
+| >= 14 to < 16      |     0 |
+| >= 16              |     9 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |              13 |            6 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |              17 |            8 |
+| Yes          | No                    | No                     |              42 |           13 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |             217 |           69 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++-----------------------+--------------------------+------------------+------------------+----------------+--------------+
+|      Clock Signal     |       Enable Signal      | Set/Reset Signal | Slice Load Count | Bel Load Count | Bels / Slice |
++-----------------------+--------------------------+------------------+------------------+----------------+--------------+
+|  clk_100mhz_IBUF_BUFG | tx_unit/tx_i_1_n_0       | btn_reset_IBUF   |                1 |              1 |         1.00 |
+|  clk_100mhz_IBUF_BUFG | rx_unit/E[0]             | btn_reset_IBUF   |                2 |              4 |         2.00 |
+|  clk_100mhz_IBUF_BUFG | lag[7]_i_1_n_0           | btn_reset_IBUF   |                5 |              8 |         1.60 |
+|  clk_100mhz_IBUF_BUFG | rx_unit/data[7]_i_1_n_0  | btn_reset_IBUF   |                1 |              8 |         8.00 |
+|  clk_100mhz_IBUF_BUFG | rx_unit/valid_reg_0[0]   |                  |                2 |              8 |         4.00 |
+|  clk_100mhz_IBUF_BUFG | tx_unit/shift[7]_i_1_n_0 |                  |                2 |              8 |         4.00 |
+|  clk_100mhz_IBUF_BUFG | tx_unit/E[0]             |                  |                4 |              8 |         2.00 |
+|  clk_100mhz_IBUF_BUFG | mean[8]_i_1_n_0          | btn_reset_IBUF   |                4 |              9 |         2.25 |
+|  clk_100mhz_IBUF_BUFG | mem_addr_b__0            |                  |                3 |              9 |         3.00 |
+|  clk_100mhz_IBUF_BUFG | n[8]_i_1_n_0             | btn_reset_IBUF   |                3 |              9 |         3.00 |
+|  clk_100mhz_IBUF_BUFG | rx_unit/valid_reg_1[0]   |                  |                2 |              9 |         4.50 |
+|  clk_100mhz_IBUF_BUFG | rx_unit/state_reg[1][0]  | btn_reset_IBUF   |                3 |              9 |         3.00 |
+|  clk_100mhz_IBUF_BUFG |                          |                  |                6 |             13 |         2.17 |
+|  clk_100mhz_IBUF_BUFG | rx_unit/count_0          | btn_reset_IBUF   |                5 |             16 |         3.20 |
+|  clk_100mhz_IBUF_BUFG | tx_unit/count            | btn_reset_IBUF   |                3 |             16 |         5.33 |
+|  clk_100mhz_IBUF_BUFG | best_lag[7]_i_1_n_0      | btn_reset_IBUF   |                6 |             16 |         2.67 |
+|  clk_100mhz_IBUF_BUFG |                          | btn_reset_IBUF   |                8 |             17 |         2.12 |
+|  clk_100mhz_IBUF_BUFG | rx_unit/state_reg[2][0]  | btn_reset_IBUF   |                4 |             18 |         4.50 |
+|  clk_100mhz_IBUF_BUFG | r0[25]_i_1_n_0           | btn_reset_IBUF   |                7 |             25 |         3.57 |
+|  clk_100mhz_IBUF_BUFG | prev1[25]_i_1_n_0        | btn_reset_IBUF   |                7 |             26 |         3.71 |
+|  clk_100mhz_IBUF_BUFG | prev2[25]_i_1_n_0        | btn_reset_IBUF   |               10 |             26 |         2.60 |
+|  clk_100mhz_IBUF_BUFG | acc0_i_2_n_0             | btn_reset_IBUF   |                8 |             26 |         3.25 |
++-----------------------+--------------------------+------------------+------------------+----------------+--------------+
+
+

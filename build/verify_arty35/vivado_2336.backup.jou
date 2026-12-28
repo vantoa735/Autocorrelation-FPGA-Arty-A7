@@ -1,0 +1,34 @@
+#-----------------------------------------------------------
+# Vivado v2022.1 (64-bit)
+# SW Build 3526262 on Mon Apr 18 15:48:16 MDT 2022
+# IP Build 3524634 on Mon Apr 18 20:55:01 MDT 2022
+# Start of session at: Fri Dec 11 21:50:04 2026
+# Process ID: 2336
+# Current directory: D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent22620 D:\dot2ki1nam4\ttcs2\baocao\build\verify_arty35\autocorr_verify.xpr
+# Log file: D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35/vivado.log
+# Journal file: D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35\vivado.jou
+# Running On: DESKTOP-35CCONM, OS: Windows, CPU Frequency: 2611 MHz, CPU Physical cores: 8, Host memory: 16837 MB
+#-----------------------------------------------------------
+start_gui
+open_project D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35/autocorr_verify.xpr
+update_compile_order -fileset sources_1
+launch_simulation
+source tb_autocorr_top.tcl
+run all
+reset_run synth_1
+launch_runs synth_1
+wait_on_run synth_1
+reset_run synth_1
+restart
+add_wave /tb_autocorr_top/uart_rx
+add_wave /tb_autocorr_top/uart_tx
+add_wave /tb_autocorr_top/dut/lag
+add_wave /tb_autocorr_top/dut/best_lag
+add_wave /tb_autocorr_top/dut/found
+run all
+launch_runs impl_1
+wait_on_run impl_1
+open_run impl_1
+report_timing_summary -delay_type min_max -report_unconstrained -check_timing_verbose -max_paths 10 -input_pins -routable_nets -name timing_1
+report_utilization -name utilization_1

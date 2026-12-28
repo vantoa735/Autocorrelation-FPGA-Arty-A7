@@ -1,0 +1,13 @@
+#-----------------------------------------------------------
+# Vivado v2022.1 (64-bit)
+# SW Build 3526262 on Mon Apr 18 15:48:16 MDT 2022
+# IP Build 3524634 on Mon Apr 18 20:55:01 MDT 2022
+# Start of session at: Fri Dec 11 22:08:42 2026
+# Process ID: 10268
+# Current directory: D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35/autocorr_verify.runs/synth_1
+# Command line: vivado.exe -log autocorr_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source autocorr_top.tcl
+# Log file: D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35/autocorr_verify.runs/synth_1/autocorr_top.vds
+# Journal file: D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35/autocorr_verify.runs/synth_1\vivado.jou
+# Running On: DESKTOP-35CCONM, OS: Windows, CPU Frequency: 2611 MHz, CPU Physical cores: 8, Host memory: 16837 MB
+#-----------------------------------------------------------
+source autocorr_top.tcl -notrace

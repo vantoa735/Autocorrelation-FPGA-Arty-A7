@@ -1,0 +1,9 @@
+0.7
+2020.2
+Apr 18 2022
+16:05:34
+D:/dot2ki1nam4/ttcs2/baocao/build/verify_arty35/autocorr_verify.sim/sim_1/behav/xsim/glbl.v,1649976174,verilog,,,,glbl,,uvm,,,,,,
+D:/dot2ki1nam4/ttcs2/baocao/rtl/autocorr_top.sv,1796984517,systemVerilog,,D:/dot2ki1nam4/ttcs2/baocao/rtl/uart_rx.sv,,autocorr_top,,uvm,,,,,,
+D:/dot2ki1nam4/ttcs2/baocao/rtl/uart_rx.sv,1796980635,systemVerilog,,D:/dot2ki1nam4/ttcs2/baocao/rtl/uart_tx.sv,,uart_rx,,uvm,,,,,,
+D:/dot2ki1nam4/ttcs2/baocao/rtl/uart_tx.sv,1796980636,systemVerilog,,D:/dot2ki1nam4/ttcs2/baocao/tb/tb_autocorr_top.sv,,uart_tx,,uvm,,,,,,
+D:/dot2ki1nam4/ttcs2/baocao/tb/tb_autocorr_top.sv,1796980898,systemVerilog,,,,tb_autocorr_top,,uvm,,,,,,

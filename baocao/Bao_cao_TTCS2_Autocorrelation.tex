@@ -1,0 +1,1320 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  13pt,
+]{extarticle}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+
+% Page layout and typography
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Tinos}}
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=2cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.3}
+\usepackage{indentfirst}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{0pt}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\bfseries\fontsize{15}{18}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{13}{16}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{caption}
+\usepackage{newunicodechar}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}
+\newcommand{\coverframe}{%
+  \AddToShipoutPictureBG*{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \draw[line width=1.1pt] ([xshift=0.75cm,yshift=-0.75cm]current page.north west) rectangle ([xshift=-0.75cm,yshift=0.75cm]current page.south east);
+      \draw[line width=0.45pt] ([xshift=0.88cm,yshift=-0.88cm]current page.north west) rectangle ([xshift=-0.88cm,yshift=0.88cm]current page.south east);
+    \end{tikzpicture}%
+  }%
+}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}
+
+% Font fallback: Times New Roman when installed; Tinos otherwise.
+\begin{document}
+\coverframe
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.4cm}
+
+\textbf{HỌC VIỆN KỸ THUẬT MẬT MÃ}
+
+\textbf{KHOA ĐIỆN TỬ -- VI MẠCH}
+
+\vspace{0.6cm}
+\includegraphics[width=2.04724in,height=1.99465in]{media/figure_01.png}
+
+\vspace{0.6cm}
+\textbf{BÁO CÁO THỰC TẬP CƠ SỞ 2}
+
+\textbf{ĐỀ TÀI}
+
+\vspace{0.25cm}
+\textbf{ỨNG DỤNG THUẬT TOÁN TỰ TƯƠNG QUAN (AUTOCORRELATION)\\
+ĐỂ ĐO CHU KỲ VÀ TẦN SỐ TÍN HIỆU TRÊN FPGA ARTY A7-35T}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4231}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5769}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Giảng viên hướng dẫn:}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+T.S Nguyễn Thanh Ngọc
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Sinh viên thực hiện:} & Phạm Văn Toán \\
+\textbf{Mã số sinh viên:} & DT070146 \\
+\textbf{Lớp} & L01 \\
+\end{longtable}
+
+\vfill
+\textbf{Hà Nội, tháng 12 năm 2026}
+\end{titlepage}
+\clearpage
+\setcounter{page}{2}
+
+\section*{TÓM TẮT}
+\addcontentsline{toc}{section}{TÓM TẮT}\label{tuxf3m-tux1eaft}
+
+Báo cáo này trình bày quá trình phân tích lý thuyết, thiết kế mạch số RTL, mô phỏng kiểm chứng và tổng hợp triển khai hệ thống đo chu kỳ và tần số tín hiệu tuần hoàn bằng thuật toán tự tương quan (Autocorrelation) trên kit FPGA Digilent Arty A7-35T (chip Artix-7 xc7a35ticsg324-1L). So với đề cương ban đầu dự kiến sử dụng XADC thu tín hiệu analog trên A7-100T, phiên bản hiện tại tập trung hoàn thiện và kiểm chứng lõi tính tự tương quan theo từng khung 512 mẫu có dấu 8 bit (tần số lấy mẫu quy ước fs = 16.000 Hz) được truyền từ máy tính qua giao diện USB-UART tốc độ 115.200 baud.
+
+Thiết kế sử dụng kiến trúc bộ nhớ khối 512×8 bit (1 RAMB18E1), mạch trừ giá trị trung bình khung để triệt tiêu thành phần một chiều (DC offset), đường dữ liệu pipeline kết hợp 1 khối nhân-cộng DSP48E1 tính đồng đều 431 tích cho mỗi độ trễ k ∈ {[}8, 80{]} (dải đo 200--2.000 Hz), và bộ phát hiện đỉnh cục bộ đầu tiên đạt ngưỡng tối thiểu một nửa năng lượng R{[}0{]}. Kết quả mô phỏng chức năng trên Vivado XSim 2022.1 đạt 5/5 ca kiểm thử (ALL TESTS PASSED), tổng hợp và định tuyến tại xung nhịp hệ thống 100 MHz đạt thặng dư thời gian dương WNS = +3,876 ns (TNS = 0 ns), tiêu thụ 347 LUT (1,67\%) và 289 thanh ghi (0,69\%). Bitstream đã được nạp lên kit Arty A7-35T. Sáu ca đã kiểm tra qua UART: 1.000 Hz, 250 Hz, 2.000 Hz và 200 Hz có sai số 0 Hz; tín hiệu hằng trả về status = 1 (không phát hiện chu kỳ); ca 750 Hz cho lag = 21, f = 762 Hz, sai số 12 Hz (1,6\%).
+
+\clearpage
+\tableofcontents
+
+\textbf{Tóm tắt cấu trúc báo cáo}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2593}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7407}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Phần / Chương}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nội dung chính}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Chương 1 & Tổng quan đề tài, mục tiêu, phạm vi và đối chiếu với đề cương đăng ký \\
+Chương 2 & Cơ sở lý thuyết: lấy mẫu, tự tương quan rời rạc, chọn đỉnh và định dạng bit \\
+Chương 3 & Thiết kế hệ thống FPGA: sơ đồ khối, giao thức UART, BRAM, pipeline DSP và FSM \\
+Chương 4 & Mô phỏng và kiểm chứng RTL trên Vivado XSim với 5 ca thử chuẩn \\
+Chương 5 & Tổng hợp, phân tích tài nguyên/timing trên Vivado và kết quả thử nghiệm kit \\
+Chương 6 & Kết luận, hạn chế kỹ thuật và hướng phát triển tích hợp XADC \\
+Tài liệu \& Phụ lục & Tài liệu tham khảo, toàn bộ mã nguồn RTL/Testbench/XDC/Python và hướng dẫn test kit \\
+\end{longtable}
+
+\clearpage
+\listoffigures
+\addcontentsline{toc}{section}{DANH MỤC HÌNH VẼ}
+
+\section{DANH MỤC CHỮ VIẾT TẮT}\label{danh-mux1ee5c-chux1eef-viux1ebft-tux1eaft}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1477}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4491}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4032}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Từ viết tắt
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Thuật ngữ tiếng Anh
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nghĩa tiếng Việt
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ADC / XADC & Analog-to-Digital Converter / Xilinx ADC & Bộ chuyển đổi tương tự sang số \\
+BRAM & Block Random Access Memory & Bộ nhớ khối tích hợp trong FPGA \\
+DC & Direct Current & Thành phần điện áp/tín hiệu một chiều \\
+DSP & Digital Signal Processing & Xử lý tín hiệu số (và khối DSP48E1) \\
+FF & Flip-Flop & Phần tử nhớ chốt theo xung nhịp \\
+FPGA & Field-Programmable Gate Array & Mảng cổng lập trình được tại hiện trường \\
+FSM & Finite State Machine & Máy trạng thái hữu hạn \\
+LSB / MSB & Least / Most Significant Bit (or Byte) & Bit / Byte có trọng số thấp nhất / cao nhất \\
+LUT & Look-Up Table & Bảng tra logic trong FPGA \\
+RTL & Register-Transfer Level & Mức truyền thanh ghi (mô tả phần cứng) \\
+TNS / THS & Total Negative / Hold Slack & Tổng độ trễ vi phạm Setup / Hold \\
+UART & Universal Asynchronous Receiver/Transmitter & Giao tiếp nối tiếp bất đồng bộ \\
+WNS / WHS & Worst Negative / Hold Slack & Độ dự trữ thời gian Setup / Hold xấu nhất \\
+XDC & Xilinx Design Constraints & Tệp ràng buộc chân và thời gian Vivado \\
+\end{longtable}
+
+\clearpage
+\section{Chương 1. Tổng quan đề tài}\label{chux1b0ux1a1ng-1.-tux1ed5ng-quan-ux111ux1ec1-tuxe0i}
+
+\subsection{1.1 Lý do chọn đề tài và bài toán đặt ra}\label{luxfd-do-chux1ecdn-ux111ux1ec1-tuxe0i-vuxe0-buxe0i-touxe1n-ux111ux1eb7t-ra}
+
+Trong các hệ thống đo lường, thông tin và xử lý tín hiệu số, việc xác định chu kỳ cơ bản và tần số của tín hiệu tuần hoàn là bài toán nền tảng. Các phương pháp đo cổ điển như đếm xung qua ngưỡng (zero-crossing hoặc Schmitt trigger) tuy đơn giản nhưng rất nhạy với nhiễu cộng, thành phần một chiều (DC offset) và các dao động phụ quanh điểm chuyển mức, dễ gây kích hoạt giả hoặc sai lệch chu kỳ đo.
+
+Thuật toán tự tương quan (Autocorrelation) khắc phục nhược điểm này bằng cách đo mức độ tương đồng giữa tín hiệu với chính nó khi dịch đi một khoảng trễ k mẫu. Nhờ tính chất cộng tích trên toàn bộ cửa sổ mẫu, nhiễu ngẫu nhiên không tương quan bị suy giảm mạnh trong khi tính tuần hoàn của tín hiệu được khuếch đại thành các đỉnh rõ rệt tại các bội số của chu kỳ cơ bản. Việc triển khai thuật toán trên FPGA cho phép khai thác kiến trúc phần cứng xác định, tận dụng bộ nhớ khối (BRAM) và khối nhân-cộng phần cứng (DSP48E1) để đạt tốc độ xử lý nhanh và có thể dự đoán chính xác từng chu kỳ clock.
+
+\subsection{1.2 Mục tiêu đề tài}\label{mux1ee5c-tiuxeau-ux111ux1ec1-tuxe0i}
+
+Đề tài hướng tới các mục tiêu cụ thể sau:
+
+\begin{itemize}
+\item
+  Xây dựng mô hình lý thuyết: phân tích thuật toán tự tương quan rời rạc có trừ thành phần DC, điều kiện chọn đỉnh và quy đổi sang chu kỳ/tần số.
+\item
+  Thiết kế mạch số RTL: xây dựng hệ thống hoàn chỉnh bằng SystemVerilog gồm giao tiếp UART RX/TX, bộ nhớ mẫu BRAM, khối tính tự tương quan có pipeline DSP48E1, khối tìm đỉnh và bảng tra tần số.
+\item
+  Mô phỏng và kiểm chứng: viết testbench tự kiểm tra trên Vivado XSim để xác nhận đúng thuật toán với nhiều tần số, biên dải đo, DC offset và tín hiệu hằng.
+\item
+  Tổng hợp và chuẩn bị thử nghiệm kit: triển khai thiết kế trên FPGA Digilent Arty A7-35T (xc7a35ticsg324-1L), xác nhận tài nguyên, timing 100 MHz và chuẩn bị kịch bản đo thực tế qua USB-UART.
+\end{itemize}
+
+\subsection{1.3 Đối tượng, phạm vi và đối chiếu với đề cương}\label{ux111ux1ed1i-tux1b0ux1ee3ng-phux1ea1m-vi-vuxe0-ux111ux1ed1i-chiux1ebfu-vux1edbi-ux111ux1ec1-cux1b0ux1a1ng}
+
+Theo đề cương đăng ký ban đầu (mã sinh viên DT070146), bài toán định hướng thu nhận tín hiệu analog qua khối XADC trên kit A7-100T. Trong quá trình thực hiện giai đoạn kiểm chứng phần cứng, để bảo đảm tách biệt rõ tầng xử lý thuật toán số với sai số của mạch điều hòa analog và phù hợp với phần cứng sẵn có là kit Digilent Arty A7-35T (xc7a35ticsg324-1L), hệ thống được triển khai theo phương án hai giai đoạn như đã nêu ở Mục 4.5 của đề cương:
+
+\begin{itemize}
+\item
+  Phạm vi triển khai hiện tại: máy tính đóng vai trò nguồn phát dãy mẫu số đã lượng tử hóa (512 mẫu có dấu 8 bit/khung, tần số lấy mẫu quy ước fs = 16.000 Hz) gửi xuống Arty A7-35T qua USB-UART 115.200 baud. FPGA thực hiện toàn bộ phần lõi xử lý: lưu BRAM, trừ trung bình, tính tự tương quan, tìm đỉnh và gửi kết quả ngược về PC.
+\item
+  Lưu ý phân biệt vai trò thông số: 16.000 mẫu/giây là tần số lấy mẫu biểu kiến gắn với dãy số liệu của khung mẫu dùng để quy đổi độ trễ sang Hz; còn 115.200 baud là tốc độ truyền byte trên đường nối tiếp UART. Bản demo hiện tại xử lý theo từng khung rời rạc đã lấy mẫu sẵn, chưa đọc ADC analog theo thời gian thực.
+\end{itemize}
+
+\subsection{1.4 Thông số thiết kế và tiêu chí đánh giá}\label{thuxf4ng-sux1ed1-thiux1ebft-kux1ebf-vuxe0-tiuxeau-chuxed-ux111uxe1nh-giuxe1}
+
+\textbf{Bảng 1.1: Thông số cấu hình và tiêu chí đánh giá của hệ thống trên Arty A7-35T}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2963}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3210}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3827}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Thông số / Tiêu chí}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Giá trị thiết kế}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ghi chú kỹ thuật}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Kit FPGA mục tiêu & Digilent Arty A7-35T (Rev. D/E) & Chip xc7a35ticsg324-1L, xung nhịp 100 MHz \\
+Kích thước khung mẫu (N) & 512 mẫu & Số nguyên có dấu 8 bit bù hai (−128 đến 127) \\
+Tần số lấy mẫu quy ước (fs) & 16.000 Hz & Chu kỳ lấy mẫu Ts = 62,5 µs \\
+Dải tìm kiếm độ trễ (k) & 8 đến 80 mẫu & Tương ứng dải tần 200 Hz đến 2.000 Hz \\
+Số tích mỗi độ trễ (M) & 431 tích (n = 0\ldots430) & Cố định cho mọi lag kể cả k = 0 (K\_LAST = 81) \\
+Giao tiếp PC ↔ FPGA & UART 115.200 baud, 8N1 & Khung gửi 514 byte; khung phản hồi 6 byte \\
+Tiêu chí mô phỏng & 5/5 ca thử PASS trên XSim & Bao gồm 1 kHz (+DC), 250 Hz (−DC), 2 kHz, 200 Hz, DC hằng \\
+Tiêu chí timing & WNS ≥ 0 ns, TNS = 0 ns & Đạt ràng buộc 10,000 ns (100 MHz) sau Route \\
+\end{longtable}
+
+\subsection{1.5 Phương pháp thực hiện và mức độ chứng cứ}\label{phux1b0ux1a1ng-phuxe1p-thux1ef1c-hiux1ec7n-vuxe0-mux1ee9c-ux111ux1ed9-chux1ee9ng-cux1ee9}
+
+Quá trình thực hiện được chia thành bốn mức kiểm chứng nối tiếp nhau. Trước hết, các công thức tự tương quan xác định mối liên hệ giữa tần số lấy mẫu, độ trễ và tần số cần đo. Tiếp theo, mô phỏng RTL kiểm tra giao thức UART và thuật toán với dữ liệu đã biết. Sau đó, tổng hợp và triển khai trên đúng chip xc7a35ticsg324-1L kiểm tra tài nguyên và khả năng chạy ở xung 100 MHz. Cuối cùng, phép thử qua USB-UART trên kit xác nhận rằng bitstream nạp được và kết quả số nhận về khớp kịch bản đã thiết kế. Mỗi mức trả lời một câu hỏi riêng; kết quả mô phỏng đúng không thay thế cho kết quả timing hoặc phép đo thực trên kit.
+
+Tín hiệu dùng trong báo cáo là dãy mẫu số được tạo trên máy tính với tần số lấy mẫu quy ước 16.000 mẫu/giây. Máy tính gửi cả khung 512 mẫu qua UART 115.200 baud rồi chờ phản hồi sáu byte. Vì vậy, tần số 16.000 Hz mô tả khoảng cách thời gian của các mẫu trong mô hình tín hiệu, còn tốc độ baud mô tả đường truyền vật lý; hai đại lượng không được dùng thay cho nhau. Thiết kế hiện tại không lấy mẫu điện áp analog trực tiếp qua XADC. Cách xác định phạm vi này giúp kết quả thực nghiệm phản ánh đúng chức năng đã triển khai.
+
+\textbf{Bảng 1.2: Mục đích và giới hạn của từng mức kiểm chứng}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2071}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2835}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5095}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mức kiểm chứng}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bằng chứng trong báo cáo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Kết luận được phép rút ra}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lý thuyết & Công thức R{[}k{]}, f = fs/k & Dự báo lag và miền đo khi tín hiệu lý tưởng \\
+Mô phỏng RTL & 5/5 ca PASS trên XSim & Logic và giao thức khớp testbench đã viết \\
+Triển khai FPGA & Utilization, WNS và bitstream & Thiết kế đạt ràng buộc 100 MHz trên chip chọn \\
+Thử trên kit & Phản hồi UART của sáu ca & Bitstream hoạt động với dữ liệu số gửi từ PC \\
+\end{longtable}
+
+Các hình chụp màn hình được dùng để xác nhận trạng thái công cụ và phép đo; bảng tổng hợp ghi lại số liệu để người đọc so sánh trực tiếp. Riêng trạng thái LED là quan sát hỗ trợ: LED hiển thị pha đang hoạt động hoặc cờ tìm thấy đỉnh, không tự nó chứng minh giá trị tần số. Số đo chính luôn là lag và tần số trong gói UART đã được phần mềm kiểm tra header, số byte và mã trạng thái.
+
+\clearpage
+\section{Chương 2. Cơ sở lý thuyết}\label{chux1b0ux1a1ng-2.-cux1a1-sux1edf-luxfd-thuyux1ebft}
+
+\subsection{2.1 Tín hiệu rời rạc, chu kỳ và tần số}\label{tuxedn-hiux1ec7u-rux1eddi-rux1ea1c-chu-kux1ef3-vuxe0-tux1ea7n-sux1ed1}
+
+Một tín hiệu liên tục x(t) được lấy mẫu đều với chu kỳ lấy mẫu Ts (tần số lấy mẫu fs = 1/Ts) tạo thành dãy mẫu rời rạc x{[}n{]} = x(nTs) với n = 0, 1, \ldots, N − 1. Theo định lý lấy mẫu Nyquist--Shannon, để không xảy ra hiện tượng chồng phổ (aliasing), tần số lấy mẫu phải thỏa mãn:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1212}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7576}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1212}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{fs \textgreater{} 2·fmax}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(2.1)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+Trong cấu hình demo này, fs = 16.000 Hz và dải tần quan sát tối đa fmax = 2.000 Hz, tức hệ số lấy mẫu đạt tối thiểu 8 mẫu cho một chu kỳ (16.000 / 2.000 = 8), lớn hơn nhiều so với giới hạn Nyquist tối thiểu 2 mẫu/chu kỳ. Nếu một tín hiệu tuần hoàn có chu kỳ cơ bản tương ứng k0 mẫu rời rạc, chu kỳ T0 và tần số f0 được xác định trực tiếp theo:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1212}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7576}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1212}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{T0 = k0 · Ts = k0 / fs , f0 = 1 / T0 = fs / k0}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(2.2)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+Ví dụ, tại fs = 16.000 Hz, tín hiệu sin tần số 1.000 Hz có chu kỳ k0 = 16.000 / 1.000 = 16 mẫu, tương ứng T0 = 1,000 ms; tín hiệu 250 Hz có k0 = 64 mẫu, tương ứng T0 = 4,000 ms.
+
+\subsection{2.2 Thuật toán tự tương quan và loại bỏ DC offset}\label{thuux1eadt-touxe1n-tux1ef1-tux1b0ux1a1ng-quan-vuxe0-loux1ea1i-bux1ecf-dc-offset}
+
+Hàm tự tương quan (Autocorrelation) đo độ tương đồng của tín hiệu với phiên bản dịch thời gian của chính nó theo độ trễ k mẫu. Tuy nhiên, nếu tín hiệu có thành phần một chiều (DC offset) lớn, tích của hai mẫu đều mang phần DC² dương lớn tại mọi độ trễ, làm lu mờ các đỉnh tuần hoàn và gây chọn nhầm ngưỡng. Do đó, trước khi tính tự tương quan, hệ thống thực hiện loại bỏ trung bình khung:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1212}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7576}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1212}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{x̄ = ⌊ (1 / N) · Σ(n=0..N−1) x{[}n{]} ⌋ , y{[}n{]} = x{[}n{]} − x̄}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(2.3)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+Với N = 512 = 2⁹, phép chia cho N trên phần cứng FPGA được thực hiện chính xác bằng phép dịch phải số học 9 bit (capture\_sum \textgreater\textgreater\textgreater{} 9), không cần bộ chia phần cứng. Ngoài ra, thay vì dùng tổng có độ dài thay đổi (N − k) vốn làm biên độ tự tương quan suy giảm tuyến tính khi k tăng, thiết kế sử dụng cửa sổ cộng tích cố định M = N − K\_LAST = 512 − 81 = 431 tích cho mọi độ trễ k (bao gồm cả k = 0):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1212}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7576}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1212}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{R{[}k{]} = Σ(n=0..430) y{[}n{]} · y{[}n + k{]} , k ∈ \{0, 7, 8, \ldots, 81\}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(2.4)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+Cách tính đồng đều 431 tích bảo đảm năng lượng so sánh ở mọi độ trễ là công bằng: với tín hiệu sin lý tưởng tuần hoàn nguyên mẫu, R{[}k0{]} xấp xỉ bằng R{[}0{]}, giúp việc đặt ngưỡng R{[}k{]} ≥ R{[}0{]}/2 tương đương với ngưỡng hệ số tương quan chuẩn hóa ρ{[}k{]} = R{[}k{]}/R{[}0{]} ≥ 0,5 mà không cần thực hiện phép chia 26 bit trên FPGA.
+
+\subsection{2.3 Quy tắc phát hiện đỉnh và minh họa nguyên lý}\label{quy-tux1eafc-phuxe1t-hiux1ec7n-ux111ux1ec9nh-vuxe0-minh-hux1ecda-nguyuxean-luxfd}
+
+Tại k = 0, mọi mẫu nhân với chính nó nên R{[}0{]} = Σ y²{[}n{]} luôn đạt cực đại toàn cục và biểu diễn năng lượng của khung sau khi trừ DC. Nếu tín hiệu là hằng số (y{[}n{]} = 0), ta có R{[}0{]} = 0 và không tồn tại chu kỳ. Với tín hiệu có năng lượng khác 0, thuật toán quét các ứng viên k ∈ {[}8, 80{]} (tính thêm hai điểm bảo vệ biên k = 7 và k = 81 để kiểm tra điều kiện lân cận cho cả k = 8 và k = 80) và chọn độ trễ k0 nhỏ nhất thỏa mãn đồng thời bốn điều kiện:
+
+\begin{itemize}
+\item
+  Cực đại cục bộ: R{[}k0{]} ≥ R{[}k0 − 1{]} và R{[}k0{]} \textgreater{} R{[}k0 + 1{]} (cho phép đỉnh phẳng nhẹ bên trái nhưng phải giảm ở bên phải).
+\item
+  Độ mạnh tương quan: R{[}k0{]} \textgreater{} 0 và R{[}k0{]} ≥ R{[}0{]} / 2 (tức R{[}0{]} \textgreater\textgreater\textgreater{} 1).
+\end{itemize}
+
+Hình 2.1 minh họa trực quan nguyên lý trên bộ dữ liệu sin 1.000 Hz có độ lệch DC +10 (512 mẫu, fs = 16.000 Hz): đồ thị phía trên là 64 mẫu đầu của tín hiệu x{[}n{]} dao động quanh mức trung bình +10; đồ thị phía dưới là hàm tự tương quan chuẩn hóa R{[}k{]}/R{[}0{]} theo k = 0\ldots80, thể hiện các đỉnh bằng 1,000 lặp lại đúng tại bội số của chu kỳ k = 16, 32, 48, 64, 80, trong đó đỉnh đầu tiên sau k = 0 nằm tại k0 = 16, suy ra f0 = 16.000 / 16 = 1.000 Hz.
+
+\includegraphics[width=6.22047in,height=2.68334in]{media/figure_02.png}
+
+\addcontentsline{lof}{figure}{Hình 2.1a: Tín hiệu sin 1.000 Hz có DC offset = 10, minh họa bằng 64 mẫu đầu.}
+\emph{Hình 2.1a: Tín hiệu sin 1.000 Hz có DC offset = 10, minh họa bằng 64 mẫu đầu.}
+
+\includegraphics[width=6.22047in,height=2.95777in]{media/figure_03.png}
+
+\addcontentsline{lof}{figure}{Hình 2.1b: Hàm tự tương quan chuẩn hóa R{[}k{]}/R{[}0{]}, đỉnh đầu tiên sau k = 0 tại k = 16.}
+\emph{Hình 2.1b: Hàm tự tương quan chuẩn hóa R{[}k{]}/R{[}0{]}, đỉnh đầu tiên sau k = 0 tại k = 16.}
+
+\subsection{2.4 Định dạng số học và tránh tràn bộ tích lũy}\label{ux111ux1ecbnh-dux1ea1ng-sux1ed1-hux1ecdc-vuxe0-truxe1nh-truxe0n-bux1ed9-tuxedch-lux169y}
+
+Phân tích độ rộng bit trong thiết kế RTL (autocorr\_top.sv) bảo đảm tính toán chính xác tuyệt đối, không tràn số trong mọi trường hợp biên:
+
+\begin{itemize}
+\item
+  Mẫu đầu vào x{[}n{]}: 8 bit có dấu bù hai, miền giá trị {[}−128, +127{]}.
+\item
+  Tổng khung capture\_sum: cộng 512 mẫu 8 bit nằm trong {[}−65.536, +65.024{]}, vừa khít thanh ghi 18 bit có dấu (reg signed {[}17:0{]}, miền {[}−131.072, +131.071{]}).
+\item
+  Mẫu sau trừ trung bình y{[}n{]}: hiệu của hai số trong {[}−128, +127{]} có thể đạt biên {[}−255, +255{]}, biểu diễn bằng 9 bit có dấu (wire signed {[}8:0{]}, miền {[}−256, +255{]}).
+\item
+  Tích y{[}n{]}·y{[}n+k{]}: lớn nhất bằng 255 × 255 = 65.025 (hoặc −255 × 255), vừa trong thanh ghi 18 bit có dấu (reg signed {[}17:0{]}, miền tới ±131.071).
+\item
+  Bộ tích lũy acc và r0: cộng tối đa M = 431 tích nên giá trị lớn nhất đạt 431 × 255² = 28.025.775. Thanh ghi 26 bit có dấu (reg signed {[}25:0{]}) có giá trị dương cực đại 2²⁵ − 1 = 33.554.431 \textgreater{} 28.025.775, bảo đảm không bao giờ tràn số.
+\end{itemize}
+
+\subsection{2.5 Giới hạn lý thuyết cần lưu ý}\label{giux1edbi-hux1ea1n-luxfd-thuyux1ebft-cux1ea7n-lux1b0u-uxfd}
+
+Do độ trễ k chỉ nhận giá trị nguyên, độ phân giải tần số Δf phụ thuộc vào vùng tần số theo công thức xấp xỉ \textbar Δf\textbar{} ≈ fs / k². Ở tần số thấp (k = 80, f = 200 Hz), bước nhảy giữa k = 79 và k = 80 chỉ là 3 Hz (203 Hz xuống 200 Hz). Ngược lại, ở biên tần cao (k = 8, f = 2.000 Hz), bước nhảy giữa k = 8 và k = 9 lên tới 222 Hz (2.000 Hz xuống 1.778 Hz). Với các tần số có chu kỳ không phải số nguyên mẫu (ví dụ 750 Hz ứng với k = 21,33 mẫu), thuật toán làm tròn về lag nguyên gần nhất (k = 21 → 762 Hz) tạo ra sai số lượng tử độ trễ đặc trưng. Ngoài ra, tín hiệu chứa hài bậc cao mạnh hoặc nhiễu lớn có thể làm đỉnh tại k0 tụt dưới ngưỡng R{[}0{]}/2 hoặc bị bỏ sót sang bội số 2k0.
+
+\subsection{2.6 Độ phân giải tần số theo độ trễ nguyên}\label{ux111ux1ed9-phuxe2n-giux1ea3i-tux1ea7n-sux1ed1-theo-ux111ux1ed9-trux1ec5-nguyuxean}
+
+Bộ tìm đỉnh chỉ xuất một giá trị lag nguyên. Sau khi chọn k, bảng tra tính f = round(16.000/k) Hz, nên các giá trị tần số mà mạch có thể trả về là một tập rời rạc. Khoảng cách giữa hai mức gần nhau không cố định: khi k nhỏ, chỉ cần đổi một mẫu đã làm tần số thay đổi nhiều; khi k lớn, cùng một bước lag làm tần số thay đổi ít hơn. Đây là giới hạn của cách đo dựa trên vị trí đỉnh theo mẫu, không phải sai lệch clock hay lỗi truyền UART.
+
+Δf(k) = 16.000/k − 16.000/(k + 1) = 16.000/{[}k(k + 1){]}
+
+\textbf{Bảng 2.1: Một số mức tần số rời rạc của bảng tra trong RTL}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1911}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2611}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5478}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Lag k (mẫu)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tần số tra bảng (Hz)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ý nghĩa đối với phép đo}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+8 & 2.000 & Biên trên của dải tìm kiếm \\
+9 & 1.778 & Chênh 222 Hz so với k = 8 \\
+16 & 1.000 & Khớp ca thử 1.000 Hz \\
+20 & 800 & Mức ngay phía trên ca 750 Hz \\
+21 & 762 & Lag được chọn khi gửi 750 Hz \\
+22 & 727 & Mức ngay phía dưới ca 750 Hz \\
+64 & 250 & Khớp ca thử 250 Hz \\
+80 & 200 & Biên dưới của dải tìm kiếm \\
+\end{longtable}
+
+Với tần số gửi 750 Hz, chu kỳ lý tưởng theo số mẫu là 16.000/750 ≈ 21,33. Đỉnh tương quan được chọn tại k = 21; giá trị gần nhất trong bảng tra là 762 Hz. Sai số tuyệt đối bằng \textbar762 − 750\textbar{} = 12 Hz và sai số tương đối bằng 12/750 × 100\% = 1,6\%. Ngược lại, các ca 200, 250, 1.000 và 2.000 Hz có chu kỳ đúng 80, 64, 16 và 8 mẫu nên bảng tra trả về chính xác trong điều kiện tín hiệu thử hiện tại. Kết quả 0 Hz cần được hiểu theo mã status = 1, tức không tìm thấy chu kỳ; nó không phải phép đo một chu kỳ vô hạn.
+
+Lượng tử theo lag còn giải thích vì sao không nên suy từ bốn ca có sai số 0 Hz rằng thiết bị có độ chính xác tuyệt đối trên toàn dải. Sai số đối với tín hiệu có tần số nằm giữa hai mức bảng tra phụ thuộc vào vị trí đỉnh, nhiễu và dạng sóng. Muốn cải thiện cần ước lượng đỉnh dưới một mẫu, chẳng hạn nội suy quanh ba giá trị R{[}k−1{]}, R{[}k{]}, R{[}k+1{]}, rồi dùng phép chia hoặc bảng tra có độ phân giải cao hơn. Đây là phương án phát triển, chưa có trong bitstream được đánh giá ở báo cáo.
+
+\subsection{2.7 Ảnh hưởng của DC offset và điều kiện không tìm thấy đỉnh}\label{ux1ea3nh-hux1b0ux1edfng-cux1ee7a-dc-offset-vuxe0-ux111iux1ec1u-kiux1ec7n-khuxf4ng-tuxecm-thux1ea5y-ux111ux1ec9nh}
+
+Nếu x{[}n{]} = s{[}n{]} + d với d là độ lệch một chiều, tích x{[}n{]}x{[}n+k{]} chứa thành phần d² không phụ thuộc k. Thành phần này làm đường nền tự tương quan tăng, khiến phép so sánh đỉnh khó phản ánh chu kỳ của s{[}n{]}. Thiết kế cộng 512 mẫu có dấu vào capture\_sum, dịch phải 9 bit để ước lượng trung bình khung và trừ mean khỏi hai toán hạng trước khi nhân. Với các ca thử có offset +10 và −10, giá trị DC được loại bỏ đủ để thuật toán vẫn chọn lag đúng. Phép dịch phải là tính trung bình theo số nguyên nên có thể để lại sai số làm tròn khi tổng khung không chia hết cho 512.
+
+Mỗi R{[}k{]} dùng đúng 431 tích cho mọi độ trễ. Số hạng bằng nhau giúp việc so sánh biên độ giữa các lag không bị lệch chỉ vì số mẫu tham gia khác nhau. Khối tìm đỉnh lấy R{[}0{]} làm mốc năng lượng và chỉ chấp nhận cực đại cục bộ đầu tiên dương, không thấp hơn một nửa R{[}0{]}. Hai độ trễ bảo vệ k = 7 và k = 81 chỉ cung cấp điểm lân cận để xét đỉnh tại biên k = 8 và k = 80; chúng không được trả về như kết quả hợp lệ.
+
+Với khung tín hiệu hằng, sau khi trừ mean mọi mẫu bằng 0, vì vậy R{[}0{]} và các R{[}k{]} đều bằng 0. Điều kiện đỉnh phải lớn hơn 0 không thỏa mãn; phản hồi là status = 1, lag = 0, frequency = 0. Với tín hiệu nhiều hài hoặc nhiễu mạnh, một đỉnh khác có thể xuất hiện trước đỉnh chu kỳ cơ bản hoặc đỉnh đúng không vượt ngưỡng. Báo cáo chỉ xác nhận các trường hợp đã thử; nó không coi cơ chế ngưỡng hiện tại là một phép đo đã được kiểm chứng cho mọi dạng tín hiệu thực tế.
+
+\clearpage
+\section{Chương 3. Thiết kế hệ thống FPGA}\label{chux1b0ux1a1ng-3.-thiux1ebft-kux1ebf-hux1ec7-thux1ed1ng-fpga}
+
+\subsection{3.1 Kiến trúc tổng thể và luồng dữ liệu}\label{kiux1ebfn-truxfac-tux1ed5ng-thux1ec3-vuxe0-luux1ed3ng-dux1eef-liux1ec7u}
+
+Hệ thống hoàn chỉnh gồm phần mềm trên máy tính (tạo mẫu thử và hiển thị kết quả qua tools/send\_frame.py) giao tiếp hai chiều với thiết kế phần cứng trên FPGA Arty A7-35T thông qua cầu nối USB-UART tích hợp sẵn trên board. Toàn bộ phần xử lý trên FPGA được đóng gói gọn trong top-module autocorr\_top gồm khối thu uart\_rx, bộ nhớ khối 512×8 bit, máy trạng thái điều phối tính toán tự tương quan, tìm đỉnh, bảng tra tần số và khối phát uart\_tx.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{DỮ LIỆU VÀO FPGA}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{KẾT QUẢ VỀ MÁY TÍNH}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\begin{minipage}[t]{\linewidth}\raggedright
+\textbf{Máy tính\\
+}Tạo khung 512 mẫu 8 bit\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\textbf{Khối ước lượng\\
+}Chọn đỉnh và tính f\strut
+\end{minipage} \\
+↓ & ↓ \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\textbf{USB-UART\\
+}115.200 baud\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\textbf{Thanh ghi kết quả\\
+}status, lag, f (Hz)\strut
+\end{minipage} \\
+↓ & ↓ \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\textbf{UART RX\\
+}Nhận khung A5 5A\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\textbf{UART TX\\
+}Gửi gói kết quả\strut
+\end{minipage} \\
+↓ & ↓ \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\textbf{RAM khối\\
+}Lưu 512 mẫu\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\textbf{USB-UART\\
+}Truyền phản hồi\strut
+\end{minipage} \\
+↓ & ↓ \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\textbf{Khối ước lượng\\
+}Tính tự tương quan\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\textbf{Máy tính\\
+}Hiển thị lag và tần số\strut
+\end{minipage} \\
+\end{longtable}
+
+\addcontentsline{lof}{figure}{Hình 3.1: Sơ đồ khối luồng dữ liệu và kết quả của hệ thống đo tần số bằng tự tương quan trên Arty A7-35T.}
+\emph{Hình 3.1: Sơ đồ khối luồng dữ liệu và kết quả của hệ thống đo tần số bằng tự tương quan trên Arty A7-35T.}
+
+\subsection{3.2 Giao thức UART và khối thu/phát (uart\_rx, uart\_tx)}\label{giao-thux1ee9c-uart-vuxe0-khux1ed1i-thuphuxe1t-uart_rx-uart_tx}
+
+Hai module uart\_rx.sv và uart\_tx.sv triển khai chuẩn truyền thông nối tiếp bất đồng bộ 8N1 (1 start bit mức 0, 8 data bit theo thứ tự LSB trước, không parity, 1 stop bit mức 1). Với xung nhịp hệ thống fclk = 100 MHz và tốc độ baud B = 115.200 bps, hệ số chia xung mỗi bit được đặt là UART\_CLKS\_PER\_BIT = round(100.000.000 / 115.200) = 868. Tốc độ baud thực tế đạt 100.000.000 / 868 ≈ 115.207,37 bps, sai lệch danh định chỉ 0,0064\%.
+
+\begin{itemize}
+\item
+  Đồng bộ hóa đầu vào RX (uart\_rx.sv): tín hiệu bất đồng bộ uart\_rx\_i đi qua hai tầng flip-flop (rx\_meta, rx\_sync) để chống trạng thái nửa vời (metastability). Khi phát hiện cạnh xuống start bit, bộ đếm chờ nửa chu kỳ bit (CLKS\_PER\_BIT/2) để kiểm tra lại start bit và lấy mẫu 8 bit dữ liệu tại đúng điểm giữa mỗi bit, chỉ phát xung valid = 1 khi stop bit hợp lệ ở mức 1.
+\item
+  Giao thức đóng gói nhị phân: máy tính gửi tiêu đề 2 byte 0xA5 0x5A theo sau là đúng 512 byte mẫu thô bù hai (tổng 514 byte, thời gian truyền \textasciitilde44,6 ms). Sau khi xử lý xong, FPGA phản hồi gói 6 byte gồm 0x5A 0xA5, status (0x00 nếu tìm thấy đỉnh, 0x01 nếu không tìm thấy), lag (8\ldots80 hoặc 0), frequency\_hi và frequency\_lo (tần số Hz 16 bit big-endian).
+\end{itemize}
+
+\subsection{3.3 Bộ nhớ BRAM và đường dữ liệu pipeline DSP48E1}\label{bux1ed9-nhux1edb-bram-vuxe0-ux111ux1b0ux1eddng-dux1eef-liux1ec7u-pipeline-dsp48e1}
+
+Để tối ưu tài nguyên thanh ghi trên FPGA, mảng lưu 512 mẫu 8 bit được khai báo kèm thuộc tính (* ram\_style = "block" *) trong autocorr\_top.sv. Với hai cổng đọc đồng thời mem\_addr\_a (đọc x{[}n{]}) và mem\_addr\_b (đọc x{[}n+k{]}), Vivado tổng hợp khối nhớ này thành đúng 1 khối RAMB18E1 (Dual-Port Block RAM, cổng A ghi/đọc READ\_FIRST, cổng B đọc WRITE\_FIRST).
+
+Hình 3.2 minh họa đường dữ liệu tính toán trong autocorr\_top. Một cải tiến kiến trúc quan trọng đã được thực hiện trong mã RTL hiện tại là tách chuỗi đọc BRAM → trừ trung bình → nhân → cộng dồn thành các tầng pipeline nối tiếp qua thanh ghi (S\_ADDR → S\_READ → S\_CENTER → S\_MULT → S\_ADD):
+
+\begin{itemize}
+\item
+  S\_ADDR và S\_READ: đặt địa chỉ n và n + lag rồi đợi 1 chu kỳ để đầu ra đồng bộ mem\_q\_a, mem\_q\_b của RAMB18E1 ổn định.
+\item
+  S\_CENTER: tính a\_centered, b\_centered (9 bit có dấu) và chốt vào cặp thanh ghi pipeline a\_pipe, b\_pipe.
+\item
+  S\_MULT và S\_ADD: nhân a\_pipe * b\_pipe vào thanh ghi (* use\_dsp = "yes" *) product\_pipe rồi cộng dồn vào acc. Nhờ các thanh ghi a\_pipe, b\_pipe và product\_pipe, công cụ tổng hợp hấp thụ trọn vẹn các tầng thanh ghi vào 1 khối DSP48E1 (chế độ C\textquotesingle{} + (A\textquotesingle*B\textquotesingle)\textquotesingle), rút ngắn hẳn đường tổ hợp từ BRAM tới bộ cộng dồn để đạt timing 100 MHz với độ dự trữ cao.
+\end{itemize}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3026}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0461}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3026}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0461}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3026}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{1. RAM khối\\
+}Đọc x{[}n{]}, x{[}n+k{]}\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+→
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{2. Trừ trung bình\\
+}Hai mẫu 9 bit có dấu\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+→
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{3. Nhân pipeline\\
+}DSP48E1\strut
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+& & & & ↓ \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\textbf{6. Tra bảng tần số\\
+}f = 16.000/lag\strut
+\end{minipage} & ← & \begin{minipage}[t]{\linewidth}\raggedright
+\textbf{5. Tìm đỉnh\\
+}Chọn lag hợp lệ đầu\strut
+\end{minipage} & ← & \begin{minipage}[t]{\linewidth}\raggedright
+\textbf{4. Cộng dồn\\
+}431 tích cho mỗi lag\strut
+\end{minipage} \\
+\end{longtable}
+
+\textbf{Điều khiển và điều kiện chọn đỉnh}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Quét mẫu\\
+}n = 0\ldots430 cho từng lag\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Quét độ trễ\\
+}k = 0, sau đó k = 7\ldots81\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Đỉnh hợp lệ\\
+}lag = 8\ldots80; R{[}lag{]} ≥ R{[}0{]}/2\strut
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+\addcontentsline{lof}{figure}{Hình 3.2: Đường dữ liệu và điều khiển tính tự tương quan có pipeline DSP48E1 trong module autocorr\_top.}
+\emph{Hình 3.2: Đường dữ liệu và điều khiển tính tự tương quan có pipeline DSP48E1 trong module autocorr\_top.}
+
+\subsection{3.4 Máy trạng thái FSM, tìm đỉnh và bảng tra tần số}\label{muxe1y-trux1ea1ng-thuxe1i-fsm-tuxecm-ux111ux1ec9nh-vuxe0-bux1ea3ng-tra-tux1ea7n-sux1ed1}
+
+Module autocorr\_top vận hành theo máy trạng thái hữu hạn 13 trạng thái (Hình 3.3a). Sau khi thu đủ 512 mẫu và tính mean = capture\_sum \textgreater\textgreater\textgreater{} 9 tại S\_PREP, FSM tính R{[}0{]} trước (lag = 0) để lưu mốc năng lượng vào r0, sau đó quét liên tục lag từ K\_FIRST = 7 đến K\_LAST = 81. Tại mỗi bước kết thúc lag k (S\_LAG\_DONE), mạch đánh giá đỉnh cục bộ cho điểm k − 1 bằng ba thanh ghi trượt prev2 = R{[}k−2{]}, prev1 = R{[}k−1{]} và acc = R{[}k{]}. Khi tìm được đỉnh đầu tiên hợp lệ (found = 1, best\_lag = k − 1), FSM giữ nguyên kết quả nhưng vẫn hoàn tất quét đến K\_LAST rồi chuyển sang phát 6 byte qua UART.
+
+Để tránh tốn tài nguyên mạch chia 16 bit, việc chuyển đổi từ chu kỳ mẫu best\_lag sang tần số Hz được thực hiện bằng hàm tra bảng tổ hợp frequency\_hz(best\_lag) gồm 73 giá trị nguyên round(16.000 / k) cho k = 8\ldots80 (Vivado ánh xạ thành LUT). Bốn đèn LED trên board Arty A7-35T phản ánh trực tiếp trạng thái hoạt động giúp quan sát nhanh khi vận hành.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 0\tabcolsep) * \real{1.0000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Đồng bộ và thu mẫu\\
+}S\_SYNC\_A5 → S\_SYNC\_5A → S\_CAPTURE; nhận A5 5A rồi 512 mẫu\strut
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+↓ \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\textbf{Chuẩn bị\\
+}S\_PREP; tính mean, xóa cờ found và đặt lag = 0\strut
+\end{minipage} \\
+↓ \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\textbf{Tính một tích\\
+}S\_ADDR → S\_READ → S\_CENTER → S\_MULT → S\_ADD; lặp theo n = 0\ldots430\strut
+\end{minipage} \\
+↓ \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\textbf{Chốt một độ trễ\\
+}S\_LAG\_DONE; lưu R{[}0{]}, so sánh đỉnh, lặp cho lag kế tiếp\strut
+\end{minipage} \\
+↓ \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\textbf{Gửi phản hồi\\
+}S\_TX\_LAUNCH → S\_TX\_WAIT\_BUSY → S\_TX\_WAIT\_DONE; lặp đủ 6 byte\strut
+\end{minipage} \\
+\end{longtable}
+
+\addcontentsline{lof}{figure}{Hình 3.3a: Sơ đồ máy trạng thái FSM 13 trạng thái trong autocorr\_top.}
+\emph{Hình 3.3a: Sơ đồ máy trạng thái FSM 13 trạng thái trong autocorr\_top.}
+
+\textbf{PC → FPGA: khung 514 byte}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Byte 0\\
+}0xA5\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Byte 1\\
+}0x5A\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Byte 2\ldots513\\
+}512 mẫu 8 bit có dấu: x{[}0{]}\ldots x{[}511{]}\strut
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+\textbf{FPGA → PC: phản hồi 6 byte}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Byte 0\\
+}0x5A\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Byte 1\\
+}0xA5\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Byte 2\\
+}status\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Byte 3\\
+}lag\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Byte 4\\
+}f\_hi\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Byte 5\\
+}f\_lo\strut
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+\addcontentsline{lof}{figure}{Hình 3.3b: Cấu trúc khung UART từ PC vào FPGA và phản hồi từ FPGA về PC.}
+\emph{Hình 3.3b: Cấu trúc khung UART từ PC vào FPGA và phản hồi từ FPGA về PC.}
+
+\textbf{Bảng 3.1: Tóm tắt chức năng 13 trạng thái FSM trong module autocorr\_top}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2345}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0865}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6790}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Trạng thái}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mã}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Chức năng chính và điều kiện chuyển}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+S\_SYNC\_A5 & 0 & Đợi byte đồng bộ đầu khung 0xA5 từ uart\_rx \\
+S\_SYNC\_5A & 1 & Đợi byte 0x5A; nếu khác 0xA5/0x5A quay về S\_SYNC\_A5 \\
+S\_CAPTURE & 2 & Ghi 512 mẫu vào BRAM và tích lũy tổng capture\_sum \\
+S\_PREP & 3 & Tính mean = capture\_sum \textgreater\textgreater\textgreater{} 9, khởi tạo lag = 0 và các thanh ghi \\
+S\_ADDR & 4 & Đặt địa chỉ đọc BRAM: mem\_addr\_a = n, mem\_addr\_b = n + lag \\
+S\_READ & 5 & Chờ 1 chu kỳ cho dữ liệu đầu ra đồng bộ của BRAM ổn định \\
+S\_CENTER & 6 & Chốt mẫu đã trừ trung bình (9 bit có dấu) vào a\_pipe, b\_pipe \\
+S\_MULT & 7 & Thực hiện phép nhân có dấu trên DSP48E1 vào product\_pipe \\
+S\_ADD & 8 & Cộng dồn acc += product\_pipe; lặp n = 0\ldots430 rồi sang S\_LAG\_DONE \\
+S\_LAG\_DONE & 9 & Lưu r0 hoặc kiểm tra đỉnh cục bộ tại lag − 1; quét lag = 0, 7\ldots81 \\
+S\_TX\_LAUNCH & 10 & Đưa lần lượt 6 byte phản hồi lên tx\_data và kích xung tx\_start \\
+S\_TX\_WAIT\_BUSY & 11 & Xác nhận bộ phát uart\_tx đã vào trạng thái bận (tx\_busy = 1) \\
+S\_TX\_WAIT\_DONE & 12 & Chờ uart\_tx phát xong byte; hết 6 byte quay lại S\_SYNC\_A5 \\
+\end{longtable}
+
+\subsection{3.5 Gán chân tín hiệu trên kit Arty A7-35T}\label{guxe1n-chuxe2n-tuxedn-hiux1ec7u-truxean-kit-arty-a7-35t}
+
+Tệp ràng buộc constraints/arty\_a7\_35.xdc sử dụng đúng sơ đồ chân chuẩn của Digilent Arty A7-35 Rev. D/E với chuẩn điện áp LVCMOS33 cho tất cả các cổng giao tiếp (Bảng 3.2).
+
+\textbf{Bảng 3.2: Bảng gán chân và ý nghĩa tín hiệu trong tệp arty\_a7\_35.xdc}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1728}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1358}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1482}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.4322}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tín hiệu RTL}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Chiều}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Chân FPGA}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Chuẩn I/O}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Chức năng trên kit Arty A7-35T}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+clk\_100mhz & Input & E3 & LVCMOS33 & Xung nhịp hệ thống 100 MHz (ràng buộc period 10,000 ns) \\
+btn\_reset & Input & D9 & LVCMOS33 & Nút nhấn BTN0 đặt lại FSM (tích cực mức cao) \\
+uart\_rx\_i & Input & A9 & LVCMOS33 & Đường thu UART từ chip FTDI USB-UART (PC → FPGA) \\
+uart\_tx\_o & Output & D10 & LVCMOS33 & Đường phát UART tới chip FTDI USB-UART (FPGA → PC) \\
+led{[}0{]} & Output & H5 & LVCMOS33 & LD4: sáng khi đang ở S\_CAPTURE (nhận 512 mẫu) \\
+led{[}1{]} & Output & J5 & LVCMOS33 & LD5: sáng khi đang tính tự tương quan (S\_PREP\ldots S\_LAG\_DONE) \\
+led{[}2{]} & Output & T9 & LVCMOS33 & LD6: sáng khi tìm thấy đỉnh chu kỳ hợp lệ (found = 1) \\
+led{[}3{]} & Output & T10 & LVCMOS33 & LD7: sáng khi đang gửi gói 6 byte qua UART TX \\
+\end{longtable}
+
+\subsection{3.6 Đặc tả khung truyền và xử lý phản hồi}\label{ux111ux1eb7c-tux1ea3-khung-truyux1ec1n-vuxe0-xux1eed-luxfd-phux1ea3n-hux1ed3i}
+
+Cổng giao tiếp giữa máy tính và FPGA là USB-UART trên board, cấu hình 115.200 baud, 8 bit dữ liệu, không parity và một bit dừng. Mỗi byte trên dây được gửi với bit thấp trước; hai byte đầu A5 5A làm dấu bắt đầu khung. Bộ thu không bắt đầu ghi mẫu cho đến khi nhận đủ hai byte này. Nếu byte thứ hai không đúng, FSM trở lại tìm đầu khung; việc kiểm tra header giúp tránh coi dữ liệu rác khi mở cổng COM là mẫu của phép đo. Dữ liệu được ghi tuần tự vào RAM từ địa chỉ 0 đến 511, mỗi mẫu là số 8 bit có dấu ở dạng bù hai.
+
+Gói phản hồi gồm đúng sáu byte: 5A A5, status, lag, byte cao và byte thấp của tần số Hz. Với status = 0, lag và tần số là kết quả hợp lệ trong dải 8\ldots80 mẫu, tương đương 2.000\ldots200 Hz. Với status = 1, ba trường kết quả được đặt về 0 để phần mềm không nhầm giá trị của khung trước với phép đo mới. Hai byte tần số truyền theo thứ tự big-endian; ví dụ 1.000 Hz là 0x03E8 nên gói hợp lệ tương ứng có dạng 5A A5 00 10 03 E8. Byte 0x10 biểu diễn lag 16 theo hệ thập lục phân.
+
+Khung gửi: 2 byte đồng bộ + 512 byte mẫu = 514 byte
+
+Phản hồi: 2 byte đồng bộ + status + lag + f\_hi + f\_lo = 6 byte
+
+Ở phía máy tính, tools/send\_frame.py kiểm tra giới hạn tần số gửi 200\ldots2.000 Hz (hoặc 0 Hz để tạo khung hằng), đồng thời từ chối cặp biên độ và offset có tổng trị tuyệt đối vượt 127 để tránh tràn mẫu 8 bit. Script xóa bộ đệm nhận trước khi gửi, đọc đủ sáu byte trong thời hạn ba giây, kiểm tra hai byte header rồi mới giải mã status và tần số. Nếu chưa đủ byte hoặc header sai, chương trình báo lỗi giao tiếp thay vì in một số đo có vẻ hợp lệ. Đây là phần quan trọng của quy trình kiểm chứng phần cứng, vì kết quả in trên terminal phụ thuộc cả FPGA lẫn bộ giải mã phản hồi.
+
+Tần số lấy mẫu quy ước 16.000 Hz được dùng để tạo dãy x{[}n{]} trên máy tính và tra f = 16.000/lag trong FPGA. Các byte không được truyền với nhịp 16.000 mẫu/giây: đường UART cần khoảng 514 × 10 / 115.200 ≈ 44,62 ms để gửi một khung 8N1. Thiết kế xử lý sau khi nhận đủ 512 mẫu, vì vậy đây là mô hình xử lý theo khung chứ không phải bộ đo analog liên tục. Khi đổi cổng COM do cắm lại kit, người thử phải xác định lại cổng mới thay vì tiếp tục dùng số COM cũ.
+
+\subsection{3.7 Quyết định kiến trúc và chu kỳ xử lý}\label{quyux1ebft-ux111ux1ecbnh-kiux1ebfn-truxfac-vuxe0-chu-kux1ef3-xux1eed-luxfd}
+
+Mảng samples{[}0:511{]} được khai báo với thuộc tính ram\_style = block. Hai địa chỉ mem\_addr\_a và mem\_addr\_b đọc đồng bộ x{[}n{]} và x{[}n+k{]} từ cùng vùng nhớ; cổng A còn được dùng để ghi mẫu khi nhận khung. Vì dữ liệu BRAM xuất hiện sau cạnh clock, máy trạng thái tách S\_ADDR và S\_READ trước khi dùng mem\_q\_a, mem\_q\_b. Sau đó S\_CENTER chốt hai mẫu đã trừ mean, S\_MULT chốt tích và S\_ADD cộng vào bộ tích lũy. Việc đặt thanh ghi giữa đường đọc, trừ, nhân và cộng giảm độ dài logic tổ hợp trên mỗi chu kỳ clock.
+
+Bộ xử lý không lưu toàn bộ 82 giá trị R{[}k{]}. Nó chỉ giữ R{[}0{]} và ba giá trị liên tiếp prev2, prev1, acc để xét một cực đại cục bộ khi đã tính xong lag hiện tại. Quyết định này giảm số thanh ghi cần dùng và cho phép dùng lại một khối nhân DSP48E1 cho mọi tích. Đổi lại, thiết kế phải quét tuần tự qua 76 giá trị lag (k = 0 và k = 7\ldots81). Khi tìm được đỉnh đầu tiên hợp lệ, found và best\_lag được giữ lại, nhưng quá trình vẫn hoàn tất vòng quét để giữ luồng điều khiển đơn giản trước khi gửi kết quả.
+
+Mỗi độ trễ dùng M = 431 tích; tổng cộng có 76 × 431 = 32.756 tích. Trong RTL hiện tại, một tích đi qua năm trạng thái S\_ADDR, S\_READ, S\_CENTER, S\_MULT và S\_ADD, tương ứng ít nhất 163.780 chu kỳ tại clock 100 MHz. Cộng thêm S\_LAG\_DONE, bước chuẩn bị và phần phát UART cho thấy thời gian tính toán cỡ 1,64 ms, nhỏ hơn đáng kể thời gian nhận khung theo tốc độ truyền hiện tại. Đây là ước lượng từ cấu trúc FSM, không phải số đo latency độc lập trên oscilloscope; thời gian thực từ PC còn gồm độ trễ hệ điều hành và bộ chuyển USB-UART.
+
+Bảng tra frequency\_hz chứa các giá trị làm tròn 16.000/k cho k = 8\ldots80. Cách này tránh đặt một bộ chia số nguyên trong đường dữ liệu, nhưng ràng buộc thiết kế vào tần số lấy mẫu 16.000 Hz và dải lag đã định. Nếu thay đổi fs, cả bảng tra lẫn quy trình tạo mẫu phải cập nhật cùng nhau; nếu chỉ đổi một phía, kết quả Hz sẽ sai dù thuật toán tìm lag vẫn hoạt động. Đây là một quyết định thiết kế rõ ràng để ưu tiên tài nguyên và timing cho bản demo trên Arty A7-35T.
+
+\clearpage
+\section{Chương 4. Mô phỏng và kiểm chứng RTL}\label{chux1b0ux1a1ng-4.-muxf4-phux1ecfng-vuxe0-kiux1ec3m-chux1ee9ng-rtl}
+
+\subsection{4.1 Môi trường mô phỏng và cấu trúc testbench}\label{muxf4i-trux1b0ux1eddng-muxf4-phux1ecfng-vuxe0-cux1ea5u-truxfac-testbench}
+
+Thiết kế được kiểm chứng hành vi trước khi tổng hợp bằng Vivado Simulator (XSim v2022.1) thông qua testbench tự kiểm tra tb/tb\_autocorr\_top.sv. Để rút ngắn thời gian mô phỏng truyền 5 khung UART liên tiếp mà vẫn giữ nguyên cấu trúc giao thức 8N1 và toàn bộ máy trạng thái xử lý của autocorr\_top, testbench truyền tham số UART\_CLKS\_PER\_BIT = 16 cho module đang kiểm tra (DUT). Testbench tự sinh sóng sin lượng tử hóa thành số nguyên có dấu 8 bit cộng với độ lệch DC theo công thức 60·sin(2π·i/period) + offset, đóng gói khung A5 5A, phát nối tiếp vào uart\_rx\_i, thu 6 byte phản hồi từ uart\_tx\_o và tự động đối chiếu bằng câu lệnh \$fatal nếu sai header, status, lag hoặc tần số.
+
+\subsection{4.2 Kịch bản kiểm thử và kết quả mô phỏng XSim}\label{kux1ecbch-bux1ea3n-kiux1ec3m-thux1eed-vuxe0-kux1ebft-quux1ea3-muxf4-phux1ecfng-xsim}
+
+Năm ca kiểm thử bắt buộc bao phủ các trường hợp đặc trưng: dải tần giữa có DC offset dương/âm, hai biên của dải tìm kiếm (200 Hz và 2.000 Hz) và tín hiệu hằng không tuần hoàn. Toàn bộ mô phỏng hoàn tất tại thời điểm 12.378.885 ns (\textasciitilde12,379 ms) với thông báo ALL TESTS PASSED (Bảng 4.1 và Hình 4.1).
+
+\textbf{Bảng 4.1: Kết quả đối chiếu 5 ca kiểm thử trên Vivado XSim (trích từ verify\_run.log)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0865}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2716}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1975}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2716}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0865}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0865}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ca thử}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tín hiệu đầu vào (fs = 16.000 Hz)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Kỳ vọng (status / lag / f)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Kết quả XSim}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Sai số}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Đánh giá}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TC01 & Sin 1.000 Hz (period=16), DC +10 & 0 / 16 / 1.000 Hz & status=0 lag=16 frequency=1000 Hz & 0 Hz & PASS \\
+TC02 & Sin 250 Hz (period=64), DC −10 & 0 / 64 / 250 Hz & status=0 lag=64 frequency=250 Hz & 0 Hz & PASS \\
+TC03 & Sin 2.000 Hz (period=8), DC 0 & 0 / 8 / 2.000 Hz & status=0 lag=8 frequency=2000 Hz & 0 Hz & PASS \\
+TC04 & Sin 200 Hz (period=80), DC 0 & 0 / 80 / 200 Hz & status=0 lag=80 frequency=200 Hz & 0 Hz & PASS \\
+TC05 & Tín hiệu hằng (period=0), DC +20 & 1 / 0 / 0 Hz & status=1 lag=0 frequency=0 Hz & --- & PASS \\
+\end{longtable}
+
+\includegraphics[width=6.22047in,height=1.28764in]{media/figure_04.png}
+
+\addcontentsline{lof}{figure}{Hình 4.1: Vivado Tcl Console xác nhận 5/5 ca thử đạt PASS và kết thúc với ALL TESTS PASSED tại 12.378.885 ns.}
+\emph{Hình 4.1: Vivado Tcl Console xác nhận 5/5 ca thử đạt PASS và kết thúc với ALL TESTS PASSED tại 12.378.885 ns.}
+
+\includegraphics[width=6.22047in,height=3.78978in]{media/figure_05.png}
+
+\addcontentsline{lof}{figure}{Hình 4.2: Dạng sóng XSim của các ca thử; tại con trỏ, best\_lag = 16 và found = 1 đối với tín hiệu 1.000 Hz.}
+\emph{Hình 4.2: Dạng sóng XSim của các ca thử; tại con trỏ, best\_lag = 16 và found = 1 đối với tín hiệu 1.000 Hz.}
+
+\subsection{4.3 Phân tích kết quả mô phỏng và thời gian xử lý}\label{phuxe2n-tuxedch-kux1ebft-quux1ea3-muxf4-phux1ecfng-vuxe0-thux1eddi-gian-xux1eed-luxfd}
+
+Các ca TC01 (+10) và TC02 (−10) chứng minh khối tính trung bình bằng capture\_sum \textgreater\textgreater\textgreater{} 9 và phép trừ a\_centered, b\_centered đã loại bỏ hoàn toàn ảnh hưởng của DC offset, giúp đỉnh tương quan tại k = 16 và k = 64 không bị sai lệch. Các ca TC03 (k = 8, 2.000 Hz) và TC04 (k = 80, 200 Hz) xác nhận hai điểm bảo vệ biên K\_FIRST = 7 và K\_LAST = 81 hoạt động chính xác khi đánh giá cực đại cục bộ tại biên dải đo. Ở ca TC05 (tín hiệu hằng), mọi mẫu sau trừ trung bình bằng 0 khiến r0 = 0, điều kiện prev1 \textgreater{} 0 không thỏa mãn nên FPGA trả về đúng status = 1.
+
+Về thời gian xử lý trên phần cứng 100 MHz: có tổng cộng 76 giá trị độ trễ được quét (lag = 0 và lag = 7\ldots81), mỗi độ trễ lặp M = 431 tích với 5 chu kỳ/tích (S\_ADDR → S\_READ → S\_CENTER → S\_MULT → S\_ADD), tương ứng khoảng 76 × 431 × 5 = 163.780 chu kỳ clock (chỉ \textasciitilde1,64 ms ở xung nhịp 100 MHz), nhanh hơn nhiều so với thời gian truyền 514 byte qua UART (\textasciitilde44,6 ms ở 115.200 baud).
+
+\subsection{4.4 Kiểm tra ở mức bit, byte và kết quả cuối}\label{kiux1ec3m-tra-ux1edf-mux1ee9c-bit-byte-vuxe0-kux1ebft-quux1ea3-cuux1ed1i}
+
+Testbench không chỉ so sánh tần số sau khi xử lý. Thủ tục send\_byte phát bit start mức 0, tám bit dữ liệu theo thứ tự từ bit thấp lên bit cao và bit stop mức 1; receive\_byte kiểm tra lại bit start/stop ở đầu phát của FPGA. Thủ tục check\_reply nhận đủ sáu byte, đối chiếu đồng thời hai byte header, status, lag và cặp byte tần số. Khi bất kỳ trường nào sai, \$fatal dừng mô phỏng và in gói byte thực tế. Do đó dòng PASS của mỗi ca chỉ xuất hiện sau khi toàn bộ khung phản hồi đúng, tránh tình huống kết quả số đúng nhưng định dạng truyền bị sai.
+
+Để rút ngắn thời gian chạy XSim, testbench dùng UART\_CLKS\_PER\_BIT = 16 thay cho giá trị 868 của bitstream 100 MHz/115.200 baud. Cách thay tham số này giữ nguyên thứ tự bit, điều kiện FSM và phép tính tương quan, nhưng mô phỏng không kiểm tra dung sai baud của thiết bị USB-UART thật. Trên kit, phần cứng chạy giá trị 868; sai lệch danh định giữa 100.000.000/868 và 115.200 baud chỉ khoảng 0,0064\%, đủ nhỏ đối với phép thử 8N1 đã thực hiện. Hai mức kiểm chứng vì vậy bổ sung cho nhau thay vì lặp lại hoàn toàn.
+
+Năm ca mô phỏng được chọn theo vai trò kiểm thử: 1.000 và 250 Hz kiểm tra giá trị ở giữa dải cùng offset DC trái dấu; 2.000 và 200 Hz kiểm tra đúng hai biên hợp lệ; khung hằng kiểm tra nhánh không tìm thấy đỉnh. Đối với hai biên, cần giá trị bảo vệ k = 7 và k = 81 để đánh giá lân cận của k = 8 và 80. Việc PASS ở cả hai ca xác nhận vòng quét không bỏ sót đỉnh tại mép miền đo. Tín hiệu 750 Hz được bổ sung ở phép thử kit để bộc lộ sai số khi chu kỳ không nguyên mẫu; nó chưa phải ca thứ sáu của testbench XSim hiện tại.
+
+\subsection{4.5 Giới hạn của bộ ca thử và cách đọc ảnh dạng sóng}\label{giux1edbi-hux1ea1n-cux1ee7a-bux1ed9-ca-thux1eed-vuxe0-cuxe1ch-ux111ux1ecdc-ux1ea3nh-dux1ea1ng-suxf3ng}
+
+Dạng sóng XSim thể hiện các tín hiệu theo thời gian mô phỏng. Khi chụp ở thời điểm best\_lag = 16 và found = 1, ảnh cho thấy FSM đã tìm đỉnh của ca 1.000 Hz; các ô giá trị trong cột Value là giá trị đúng tại vị trí con trỏ, không phải giá trị cố định cho toàn bộ 12,379 ms mô phỏng. Muốn đánh giá một ca khác phải di chuyển con trỏ tới khoảng thời gian sau khi khung tương ứng được xử lý, hoặc đọc log PASS của thủ tục check\_reply. Ảnh dạng sóng hỗ trợ giải thích diễn biến, còn kết luận 5/5 ca đạt dựa trên phép đối chiếu tự động của testbench.
+
+Bộ ca thử hiện tại chưa tiêm lỗi parity, bit stop, mất byte giữa khung, nhiễu trên tín hiệu đầu vào hoặc dao động tần số trong một khung. Testbench cũng không xác nhận chi tiết thời gian của USB, cáp, cổng COM và bộ chuyển UART trên máy thật. Vì vậy, phạm vi khẳng định là đúng chức năng với năm chuỗi số đã thiết kế và sáu phép gửi khung trên kit được ghi trong báo cáo. Không thể từ các ca này suy ra độ nhạy, độ bền nhiễu hay sai số thống kê trên toàn dải 200\ldots2.000 Hz.
+
+Nếu mở rộng kiểm chứng, nên tạo thêm các khung có biên độ nhỏ, offset gần giới hạn biểu diễn, chu kỳ không nguyên mẫu tại nhiều vùng tần số và nhiễu có mức xác định. Với mỗi khung cần lưu tần số tham chiếu, tham số tạo mẫu, gói phản hồi thô và số đo tính lại từ lag. Kịch bản tự động phải phân biệt lỗi giao tiếp (thiếu byte hoặc sai header), không tìm thấy đỉnh (status = 1) và sai số lượng tử hợp lệ (status = 0 nhưng f\_đo khác f\_ref). Sự phân biệt này giúp tránh gộp các hiện tượng kỹ thuật khác nhau vào một nhãn ``đo sai''.
+
+\subsection{4.6 Đối chiếu từng byte phản hồi trong testbench}\label{ux111ux1ed1i-chiux1ebfu-tux1eebng-byte-phux1ea3n-hux1ed3i-trong-testbench}
+
+Để có thể kiểm tra độc lập với dòng chữ PASS, Bảng 4.2 chuyển các tham số của năm lệnh check\_reply trong tb\_autocorr\_top.sv thành gói phản hồi dự kiến theo hệ thập lục phân. Đây là giá trị mong đợi được viết trong testbench, không phải ảnh chụp byte thô từ cổng COM. Mỗi gói có hai byte đồng bộ 5A A5, tiếp theo là status, lag và tần số 16 bit theo thứ tự byte cao trước. Cách trình bày theo byte giúp xác định lỗi thuộc thuật toán hay thuộc thứ tự đóng gói UART khi cần gỡ lỗi.
+
+\textbf{Bảng 4.2: Gói phản hồi dự kiến cho năm ca mô phỏng XSim}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2357}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1019}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1274}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1656}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3694}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ca thử}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Status}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Lag (hex)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tần số (hex)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Gói 6 byte dự kiến}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1.000 Hz, offset +10 & 00 & 10 & 03 E8 & 5A A5 00 10 03 E8 \\
+250 Hz, offset −10 & 00 & 40 & 00 FA & 5A A5 00 40 00 FA \\
+2.000 Hz, offset 0 & 00 & 08 & 07 D0 & 5A A5 00 08 07 D0 \\
+200 Hz, offset 0 & 00 & 50 & 00 C8 & 5A A5 00 50 00 C8 \\
+Khung hằng, offset +20 & 01 & 00 & 00 00 & 5A A5 01 00 00 00 \\
+\end{longtable}
+
+Chẳng hạn, lag 64 được truyền thành byte 0x40, còn 250 Hz được truyền thành hai byte 0x00 0xFA. Nếu phần mềm ghép hai byte tần số theo thứ tự ngược lại, kết quả sẽ là 0xFA00 và phép đo sai dù phép tìm đỉnh trên FPGA đúng. Trường hợp tín hiệu hằng dùng status 0x01 để phân biệt với một phép đo hợp lệ, đồng thời xóa lag và tần số. Thủ tục check\_reply so sánh cả sáu byte bằng toán tử bất đẳng thức có xét X/Z; do đó byte chưa xác định cũng khiến mô phỏng dừng thay vì vô tình được coi là đạt.
+
+\clearpage
+\section{Chương 5. Tổng hợp, timing và thực nghiệm trên kit}\label{chux1b0ux1a1ng-5.-tux1ed5ng-hux1ee3p-timing-vuxe0-thux1ef1c-nghiux1ec7m-truxean-kit}
+
+\subsection{5.1 Kết quả tổng hợp và sử dụng tài nguyên trên Vivado}\label{kux1ebft-quux1ea3-tux1ed5ng-hux1ee3p-vuxe0-sux1eed-dux1ee5ng-tuxe0i-nguyuxean-truxean-vivado}
+
+Thiết kế đã được tổng hợp (Synthesis), đặt chân/định tuyến (Implementation) và tạo bitstream hoàn chỉnh bằng Vivado 2022.1 thông qua kịch bản scripts/verify\_arty35.tcl cho chip xc7a35ticsg324-1L (tốc độ -1L). Trích xuất từ báo cáo build/verify\_utilization.txt (Bảng 5.1 và Hình 5.1) cho thấy thiết kế cực kỳ gọn nhẹ, chỉ sử dụng chưa tới 2\% tài nguyên logic và 1,11\% khối nhớ/DSP của chip Artix-7 A35T.
+
+\textbf{Bảng 5.1: Bảng sử dụng tài nguyên FPGA sau Implementation (build/verify\_utilization.txt)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2716}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1482}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1852}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2840}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Loại tài nguyên}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Đã sử dụng}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Khả dụng (xc7a35ti)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tỷ lệ (\%)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ghi chú ánh xạ phần cứng}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Slice LUTs (LUT as Logic) & 347 & 20.800 & 1,67\% & FSM, bộ đếm, bảng tra frequency\_hz (rx\_unit: 74, tx\_unit: 46) \\
+Slice Registers (Flip-Flop) & 289 & 41.600 & 0,69\% & 285 FDRE, 3 FDCE, 1 FDSE (rx\_unit: 40, tx\_unit: 31) \\
+F7 Muxes & 3 & 16.300 & 0,02\% & Ghép bộ chọn kênh (mux) bảng tra tần số \\
+Block RAM Tile (RAMB18E1) & 0,5 (1 khối 18Kb) & 50 (100 RAMB18) & 1,00\% & Lưu mảng samples{[}0:511{]} × 8 bit hai cổng \\
+DSPs (DSP48E1) & 1 & 90 & 1,11\% & Bộ nhân-cộng acc0 chế độ C\textquotesingle{} + (A\textquotesingle*B\textquotesingle)\textquotesingle{} \\
+Bonded IOB & 8 & 210 & 3,81\% & clk\_100mhz, btn\_reset, uart\_rx\_i, uart\_tx\_o, led{[}3:0{]} \\
+BUFGCTRL (BUFG) & 1 & 32 & 3,13\% & Đệm phân phối xung nhịp hệ thống 100 MHz \\
+\end{longtable}
+
+\includegraphics[width=6.22047in,height=1.4297in]{media/figure_06.png}
+
+\addcontentsline{lof}{figure}{Hình 5.1: Bảng thống kê tài nguyên (Utilization) trên chip xc7a35ticsg324-1L.}
+\emph{Hình 5.1: Bảng thống kê tài nguyên (Utilization) trên chip xc7a35ticsg324-1L.}
+
+\subsection{5.2 Phân tích định thời (Timing Summary) tại clock 100 MHz}\label{phuxe2n-tuxedch-ux111ux1ecbnh-thux1eddi-timing-summary-tux1ea1i-clock-100-mhz}
+
+Theo báo cáo build/verify\_timing.txt (Bảng 5.2 và Hình 5.2), toàn bộ các ràng buộc thời gian tại xung nhịp sys\_clk = 100 MHz (chu kỳ 10,000 ns) đều được đáp ứng với khoảng dự trữ lớn (0/677 điểm vi phạm). Đường găng (Critical Path) nằm từ cổng ra của khối nhớ BRAM samples\_reg/CLKARDCLK qua phép trừ bù dấu (1 LUT2 + 3 tầng CARRY4) tới thanh ghi đầu vào A{[}16{]} của khối DSP48E1 (acc0), có tổng trễ đường dữ liệu là 5,564 ns (gồm 3,427 ns trễ logic = 61,59\% và 2,137 ns trễ đi dây = 38,41\%), mang lại WNS = +3,876 ns. Kết quả này khẳng định việc đưa các tầng pipeline (S\_READ → S\_CENTER → S\_MULT → S\_ADD) đã giải quyết triệt để lỗi âm timing trước đây khi ghép trực tiếp đầu ra BRAM với bộ nhân-cộng trong cùng một chu kỳ.
+
+\textbf{Bảng 5.2: Tổng hợp các chỉ số định thời sau định tuyến (build/verify\_timing.txt)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3210}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1728}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2346}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2716}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Chỉ số định thời}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Giá trị đạt được}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Số điểm vi phạm / Tổng số}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Đánh giá}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Worst Negative Slack (WNS -- Setup) & +3,876 ns & 0 / 677 & Đạt (tần số cực đại ước lượng \textasciitilde163 MHz) \\
+Total Negative Slack (TNS -- Setup) & 0,000 ns & 0 / 677 & Không có đường vi phạm Setup \\
+Worst Hold Slack (WHS -- Hold) & +0,059 ns & 0 / 677 & Đạt (không có vi phạm Hold) \\
+Total Hold Slack (THS -- Hold) & 0,000 ns & 0 / 677 & Đạt \\
+Worst Pulse Width Slack (WPWS) & +4,500 ns & 0 / 293 & Đạt yêu cầu độ rộng xung 100 MHz \\
+\end{longtable}
+
+\includegraphics[width=6.22047in,height=1.52962in]{media/figure_07.png}
+
+\addcontentsline{lof}{figure}{Hình 5.2: Design Timing Summary xác nhận WNS = +3,876 ns và TNS = 0,000 ns tại clock 100 MHz.}
+\emph{Hình 5.2: Design Timing Summary xác nhận WNS = +3,876 ns và TNS = 0,000 ns tại clock 100 MHz.}
+
+\subsection{5.3 Thực nghiệm trên kit Arty A7-35T}\label{thux1ef1c-nghiux1ec7m-truxean-kit-arty-a7-35t}
+
+Bitstream tại output/arty\_a7\_35\_autocorr\_verified.bit đã được nạp thành công lên Arty A7-35T. Vivado Hardware Manager hiển thị trạng thái Programmed và thông báo End of startup status: HIGH. Máy tính gửi các khung 512 mẫu số qua USB-UART: các ca đầu đo trên COM7, sau khi kết nối lại kit dùng COM12. Sáu ca thực nghiệm đã hoàn tất, gồm bốn tín hiệu sin có chu kỳ nguyên mẫu, tín hiệu hằng và tín hiệu 750 Hz có chu kỳ không nguyên mẫu.
+
+\textbf{Quy trình thao tác kiểm thử trên kit Arty A7-35T:}
+
+\begin{itemize}
+\item
+  Bước 1 -- Kết nối phần cứng: dùng cáp micro-USB cắm cổng USB-JTAG/UART trên Arty A7-35T vào máy tính, bật công tắc nguồn (nếu có) và kiểm tra đèn nguồn PWR sáng.
+\item
+  Bước 2 -- Nạp bitstream: mở Vivado → Open Hardware Manager → Open Target → Auto Connect → nhấp chuột phải vào chip xc7a35t\_0 → Program Device → chọn tệp output/arty\_a7\_35\_autocorr\_verified.bit rồi nhấn Program.
+\item
+  Bước 3 -- Xác định cổng COM và cài thư viện: mở Windows Device Manager → mục Ports (COM \& LPT) → ghi nhận số cổng COM của USB Serial Port (ví dụ COM5). Cài đặt pyserial bằng lệnh: python -m pip install pyserial.
+\item
+  Bước 4 -- Gửi khung mẫu và đọc kết quả: mở PowerShell tại thư mục D:\textbackslash dot2ki1nam4\textbackslash ttcs2\textbackslash baocao và chạy lần lượt tools/send\_frame.py với các tần số 1.000 Hz, 250 Hz, 2.000 Hz, 200 Hz, tín hiệu hằng (0 Hz) và tần số lẻ (ví dụ 750 Hz). Lưu ý đợi nhận đủ 6 byte phản hồi trước khi gửi khung mới; nếu truyền dở dang nhấn nút BTN0 để reset FSM.
+\end{itemize}
+
+\includegraphics[width=4.13386in,height=2.61811in]{media/figure_08.png}
+
+\includegraphics[width=6.45669in,height=0.3823in]{media/figure_09.png}
+
+\addcontentsline{lof}{figure}{Hình 5.3: Hardware Manager hiển thị xc7a35t\_0 ở trạng thái Programmed và log End of startup status: HIGH.}
+\emph{Hình 5.3: Hardware Manager hiển thị xc7a35t\_0 ở trạng thái Programmed và log End of startup status: HIGH.}
+
+\includegraphics[width=6.45669in,height=0.60531in]{media/figure_10.png}
+
+\addcontentsline{lof}{figure}{Hình 5.4: Kết quả đo thực tế với khung mẫu 1.000 Hz trên COM7: lag = 16, chu kỳ = 1,000 ms, tần số trả về = 1.000 Hz.}
+\emph{Hình 5.4: Kết quả đo thực tế với khung mẫu 1.000 Hz trên COM7: lag = 16, chu kỳ = 1,000 ms, tần số trả về = 1.000 Hz.}
+
+\includegraphics[width=6.45669in,height=0.57393in]{media/figure_11.png}
+
+\addcontentsline{lof}{figure}{Hình 5.5: Kết quả đo thực tế với khung mẫu 250 Hz trên COM7: lag = 64, chu kỳ = 4,000 ms, tần số trả về = 250 Hz.}
+\emph{Hình 5.5: Kết quả đo thực tế với khung mẫu 250 Hz trên COM7: lag = 64, chu kỳ = 4,000 ms, tần số trả về = 250 Hz.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 0\tabcolsep) * \real{1.0000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\includegraphics[width=5.91458in,height=1.69583in]{media/figure_12.png}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+\addcontentsline{lof}{figure}{Hình 5.6: Kết quả kiểm tra các ca biên (2.000 Hz, 200 Hz) và tín hiệu hằng (0 Hz)}
+\emph{Hình 5.6: Kết quả kiểm tra các ca biên (2.000 Hz, 200 Hz) và tín hiệu hằng (0 Hz)}
+
+\textbf{Bảng 5.3: Kết quả thực nghiệm và sai số trên kit Arty A7-35T}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0864}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0925}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1235}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1297}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1358}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1358}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1297}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ca thử}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tần số gửi f\_ref (Hz)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{DC offset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Lag thực đo (mẫu)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tần số đo f\_đo (Hz)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Sai số tuyệt đối Δf (Hz)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Sai số tương đối εf (\%)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Trạng thái LED}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 1.000 Hz (sin) & +10 & 16 & 1.000 & 0 & 0\% & LD6 sáng \\
+2 & 250 Hz (sin) & +10 & 64 & 250 & 0 & 0\% & LD6 sáng \\
+3 & 2.000 Hz (sin) & +10 & 8 & 2.000 & 0 & 0\% & LD6 sáng \\
+4 & 200 Hz (sin) & +10 & 80 & 200 & 0 & 0\% & LD6 sáng \\
+5 & 0 Hz (tín hiệu hằng) & +10 & 0 (status=1) & 0 (không phát hiện chu kỳ) & --- & --- & LD6 tắt \\
+6 & 750 Hz (chu kỳ không nguyên) & +10 & 21 & 762 & 12 & 1,6\% & LD6 sáng \\
+\end{longtable}
+
+\includegraphics[width=6.37795in,height=0.59793in]{media/figure_13.png}
+
+\addcontentsline{lof}{figure}{Hình 5.7: Kết quả thực nghiệm với tín hiệu 750 Hz trên COM12: lag = 21, tần số trả về = 762 Hz, sai số tuyệt đối = 12 Hz.}
+\emph{Hình 5.7: Kết quả thực nghiệm với tín hiệu 750 Hz trên COM12: lag = 21, tần số trả về = 762 Hz, sai số tuyệt đối = 12 Hz.}
+
+Nhận xét: bốn ca tần số có chu kỳ nguyên mẫu đều cho sai số 0 Hz. Với 750 Hz, chu kỳ lý tưởng là 16.000/750 ≈ 21,33 mẫu; FPGA chọn lag nguyên 21, suy ra f = 762 Hz và sai số tương đối 1,6\%. Ở tín hiệu hằng, gói phản hồi 5A A5 01 00 00 00 cho status = 1, tức không phát hiện chu kỳ.
+
+\subsection{5.4 Đối chiếu số đo kit với dự báo lý thuyết}\label{ux111ux1ed1i-chiux1ebfu-sux1ed1-ux111o-kit-vux1edbi-dux1ef1-buxe1o-luxfd-thuyux1ebft}
+
+Kết quả trên kit được đối chiếu theo hai bước: trước hết kiểm tra status để biết có đỉnh hợp lệ hay không, sau đó mới so sánh lag và tần số với giá trị tham chiếu. Nếu chỉ nhìn tần số in trên terminal, trường hợp không phát hiện chu kỳ có thể bị hiểu nhầm thành phép đo 0 Hz bình thường. Đối với các khung sin có chu kỳ nguyên mẫu, tần số tham chiếu được tạo từ đúng fs = 16.000 Hz nên lag lý tưởng là số nguyên. Cả bốn ca 200, 250, 1.000 và 2.000 Hz đều trả về đúng k và f trong Bảng 5.3. Điều này xác nhận cùng một bitstream xử lý được các điểm giữa dải và hai biên đã đặt.
+
+\textbf{Bảng 5.4: So sánh lag lý tưởng với lag nhận từ kit}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1974}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2038}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1592}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4396}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tín hiệu gửi}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Lag lý tưởng fs/f}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Lag nhận}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Diễn giải}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+200 Hz & 80 & 80 & Đúng biên dưới \\
+250 Hz & 64 & 64 & Đúng chu kỳ nguyên mẫu \\
+750 Hz & ≈21,33 & 21 & Lượng tử lag; trả về 762 Hz \\
+1.000 Hz & 16 & 16 & Đúng chu kỳ nguyên mẫu \\
+2.000 Hz & 8 & 8 & Đúng biên trên \\
+Tín hiệu hằng & Không xác định & 0, status = 1 & Không phát hiện chu kỳ \\
+\end{longtable}
+
+Ca 750 Hz có lag lý tưởng xấp xỉ 21,33 mẫu, nằm giữa hai địa chỉ của bảng tra. Kết quả lag = 21 dẫn đến f\_đo = 762 Hz, sai số tuyệt đối 12 Hz và sai số tương đối 1,6\%. Sai số này phù hợp với độ phân giải đã phân tích ở Mục 2.6; nó không cho thấy lỗi bitstream hoặc lỗi gói UART vì phản hồi có status = 0 và các trường khác hợp lệ. Việc sử dụng tần số làm tròn đến hertz trong bảng tra cũng cần được phân biệt với chu kỳ thực của dãy mẫu: 16.000/21 ≈ 761,9 Hz, được biểu diễn thành 762 Hz.
+
+Với tín hiệu hằng, phần mềm hiển thị ``No reliable periodic peak found''. Kiểm tra gói phản hồi thô 5A A5 01 00 00 00 xác nhận status = 1, lag = 0 và tần số = 0. Kết quả này nhất quán với điều kiện đỉnh phải dương của RTL. Vì không có chu kỳ để đối chiếu, ô sai số tuyệt đối và tương đối trong Bảng 5.3 được để dấu gạch ngang; tính \textbar0 − 0\textbar{} = 0 Hz trong trường hợp này sẽ tạo ra một chỉ số sai về mặt ý nghĩa đo lường.
+
+\subsection{5.5 Khả năng tái lập và giới hạn của phép thử phần cứng}\label{khux1ea3-nux103ng-tuxe1i-lux1eadp-vuxe0-giux1edbi-hux1ea1n-cux1ee7a-phuxe9p-thux1eed-phux1ea7n-cux1ee9ng}
+
+Một phép thử có thể lặp lại cần ghi rõ phiên bản thiết kế, cách nạp và tham số gửi khung. Trong báo cáo này, thiết kế được nạp bằng bitstream của project Vivado 2022.1 cho xc7a35ticsg324-1L; ảnh Hardware Manager xác nhận trạng thái Programmed. Công cụ gửi mẫu là tools/send\_frame.py, mặc định biên độ 60, offset +10 và fs quy ước 16.000 Hz. Khi cắm lại cáp, số cổng COM có thể đổi: những ca đầu dùng COM7, các ca sau dùng COM12. Số COM là đặc tính của phiên Windows đang chạy, không phải một tham số cố định của FPGA.
+
+Bốn LED của board phản ánh các pha nhận mẫu, tính toán, tìm thấy đỉnh và phát phản hồi. LED2 sáng ở các ca có found = 1 và tắt ở ca tín hiệu hằng; tuy nhiên một LED sáng không chỉ ra lag bằng bao nhiêu, cũng không cho biết sai số 750 Hz. Do đó ảnh LED chỉ là chứng cứ hỗ trợ việc nạp và vận hành, còn số liệu định lượng lấy từ gói UART. Trong thời gian truyền hoặc xử lý ngắn, LED0, LED1 và LED3 có thể thay đổi quá nhanh để quan sát bằng mắt; không nên ghi ``tắt'' chỉ từ một ảnh chụp tức thời nếu không có phép đo thời gian tương ứng.
+
+Tập dữ liệu phần cứng hiện gồm sáu khung thử, không phải một đánh giá thống kê trên nhiều biên độ, nhiều mức nhiễu hoặc nhiều lần lặp. Phép thử không sử dụng ngõ vào analog của XADC: máy tính tạo mẫu số rồi truyền qua USB-UART. Kết quả có giá trị chứng minh đường dữ liệu số từ PC tới FPGA và ngược lại, thuật toán tìm đỉnh trong phạm vi đã chọn và timing của bản thiết kế đã triển khai. Để chuyển thành thiết bị đo tín hiệu analog, cần thêm tầng lấy mẫu định thời, mạch điều hòa biên độ, chống chồng phổ và một chiến dịch đánh giá sai số trên dữ liệu thực; các phần này nằm ngoài bitstream hiện tại.
+
+\subsection{5.6 Phạm vi của kết luận đạt timing}\label{phux1ea1m-vi-cux1ee7a-kux1ebft-luux1eadn-ux111ux1ea1t-timing}
+
+Tệp build/verify\_timing.txt được tạo cho thiết kế autocorr\_top trên xc7a35ticsg324-1L với ràng buộc sys\_clk 100 MHz, chu kỳ 10,000 ns. Dòng ``All user specified timing constraints are met'' có nghĩa là các đường đã được ràng buộc trong báo cáo này đạt yêu cầu của bộ phân tích thời gian tĩnh. Nó không tự chứng minh rằng mọi đường tín hiệu từ máy tính qua USB, bộ chuyển UART và chân FPGA có độ trễ được kiểm tra đầy đủ. Vì vậy cần đọc đồng thời phần Design Timing Summary và check\_timing, rồi đối chiếu với phép thử giao tiếp trên kit.
+
+\textbf{Bảng 5.5: Diễn giải kết quả timing và các cổng chưa có ràng buộc trễ I/O}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2272}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2792}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4935}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mục trong báo cáo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Giá trị}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ý nghĩa khi đánh giá}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Setup nội bộ & WNS = 3,876 ns; TNS = 0 & 677 endpoint, không có endpoint vi phạm \\
+Hold nội bộ & WHS = 0,059 ns; THS = 0 & 677 endpoint, không có endpoint vi phạm \\
+Pulse width & WPWS = 4,500 ns; TPWS = 0 & 293 endpoint, không có endpoint vi phạm \\
+Ngõ vào ngoài & 2 cổng thiếu input delay & Chưa có kiểm tra trễ I/O theo nguồn phát ngoài \\
+Ngõ ra ngoài & 5 cổng thiếu output delay & Chưa có kiểm tra trễ I/O theo thiết bị nhận ngoài \\
+\end{longtable}
+
+WNS dương 3,876 ns cho biết đường setup xấu nhất trong tập đường đã kiểm tra còn dự trữ thời gian; WHS dương 0,059 ns cho thấy đường hold xấu nhất cũng chưa vi phạm nhưng biên nhỏ hơn nhiều. TNS, THS và TPWS bằng 0 xác nhận không có tổng độ trễ âm ở các nhóm tương ứng. Các chỉ số này lấy từ một lần triển khai cụ thể; nếu đổi mã RTL, tốc độ clock, ràng buộc hoặc phiên bản công cụ, phải chạy lại implementation và đọc báo cáo mới. Không nên sao chép các trị số cũ sang một bitstream khác.
+
+Báo cáo check\_timing liệt kê hai cổng chưa có input delay và năm cổng chưa có output delay. Với giao tiếp UART bất đồng bộ, việc xác nhận chức năng còn dựa vào bộ thu đồng bộ hóa, tham số baud và phép thử truyền khung trên kit; phần timing tĩnh này không đánh giá độ trễ USB hoặc lịch gửi byte của Windows. Do đó kết luận phù hợp nhất là lõi xử lý đồng bộ đạt ràng buộc clock 100 MHz trong bản triển khai đã đo và đường truyền UART hoạt động ở các ca phần cứng đã thử. Nếu sau này nối thiết bị đồng bộ bên ngoài, cần bổ sung các ràng buộc I/O theo datasheet của thiết bị đó và đánh giá lại đầy đủ.
+
+\clearpage
+\section{Chương 6. Kết luận và hướng phát triển}\label{chux1b0ux1a1ng-6.-kux1ebft-luux1eadn-vuxe0-hux1b0ux1edbng-phuxe1t-triux1ec3n}
+
+\subsection{6.1 Kết luận}\label{kux1ebft-luux1eadn}
+
+Đề tài đã hoàn thành việc phân tích thuật toán tự tương quan rời rạc và thiết kế hoàn chỉnh hệ thống đo chu kỳ, tần số trên FPGA Digilent Arty A7-35T. Các thành phần cốt lõi gồm bộ thu/phát UART 115.200 baud, bộ nhớ khung 512×8 bit bằng RAMB18E1, khối loại bỏ thành phần DC bằng dịch bit, khối tính tự tương quan pipeline trên DSP48E1 với số tích cố định M = 431, mạch tìm đỉnh cục bộ và bảng tra tần số đã được hiện thực gọn nhẹ bằng SystemVerilog.
+
+Về mặt kiểm chứng phần mềm và thiết kế vật lý trong Vivado 2022.1, testbench tự kiểm tra trên XSim đã vượt qua toàn bộ 5/5 ca thử (1.000 Hz + DC, 250 Hz − DC, 2.000 Hz, 200 Hz và tín hiệu hằng); quá trình Implementation đạt toàn bộ ràng buộc thời gian tại xung nhịp 100 MHz với WNS = +3,876 ns và TNS = 0 ns, sử dụng 347 LUT (1,67\%), 289 Flip-Flop (0,69\%), 1 RAMB18E1 và 1 DSP48E1. Bitstream đã được nạp thành công lên kit. Thực nghiệm trên kit với 1.000 Hz, 250 Hz, 2.000 Hz và 200 Hz cho lag lần lượt 16, 64, 8 và 80; cả bốn tần số trả về đúng giá trị gửi. Tín hiệu hằng trả về status = 1, lag = 0 và frequency = 0, biểu thị không phát hiện chu kỳ. Ca mở rộng 750 Hz cho lag = 21 và tần số 762 Hz, sai số 12 Hz (1,6\%) do lượng tử độ trễ.
+
+\subsection{6.2 Hạn chế của thiết kế hiện tại}\label{hux1ea1n-chux1ebf-cux1ee7a-thiux1ebft-kux1ebf-hiux1ec7n-tux1ea1i}
+
+\begin{itemize}
+\item
+  Nguồn dữ liệu qua UART: tín hiệu thử nghiệm được tạo trên máy tính và gửi theo từng khung qua USB-UART nên đây là mô hình kiểm chứng thuật toán theo khung mẫu, chưa thu nhận trực tiếp tín hiệu analog liên tục theo thời gian thực.
+\item
+  Độ phân giải lag nguyên: độ trễ k là số nguyên dẫn tới sai số lượng tử tăng lên khi tần số tiến gần biên trên 2.000 Hz (bước nhảy tới 222 Hz giữa k = 8 và k = 9) hoặc khi chu kỳ tín hiệu không chia hết cho Ts.
+\item
+  Độ nhạy với hài bậc cao và nhiễu: quy tắc chọn đỉnh cục bộ đầu tiên vượt R{[}0{]}/2 hoạt động tin cậy với sóng sin sạch có 1 thành phần cơ bản, nhưng có thể chọn nhầm sang bội chu kỳ hoặc mất đỉnh khi nhiễu lớn làm năng lượng nhiễu cộng vào R{[}0{]}.
+\end{itemize}
+
+\subsection{6.3 Hướng phát triển}\label{hux1b0ux1edbng-phuxe1t-triux1ec3n}
+
+\begin{itemize}
+\item
+  Tích hợp khối XADC trên Artix-7: bổ sung mạch điều hòa tín hiệu analog (dịch mức DC vào dải 0--1 V và lọc chống chồng phổ) kết hợp bộ định thời lấy mẫu cứng fs chính xác từ clock 100 MHz để đo trực tiếp sóng sin, vuông, tam giác từ máy phát hàm như mục tiêu dài hạn trong đề cương.
+\item
+  Cải thiện độ phân giải tần số: áp dụng nội suy parabol qua 3 điểm (k0 − 1, k0, k0 + 1) để ước lượng vị trí đỉnh dưới 1 mẫu (sub-sample lag), giúp giảm mạnh sai số lượng tử ở vùng tần số cao.
+\item
+  Nâng cao độ tin cậy khi có nhiễu: bổ sung cơ chế chuẩn hóa theo năng lượng cục bộ (hoặc thuật toán YIN / CMND) và sử dụng bộ đệm kép (ping-pong BRAM) để cập nhật kết quả đo liên tục theo thời gian thực.
+\end{itemize}
+
+\clearpage
+\section*{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{section}{TÀI LIỆU THAM KHẢO}\label{tuxe0i-liux1ec7u-tham-khux1ea3o}
+
+\textbf{{[}1{]}} Duke University, ECE 485 Lab 1: Autocorrelation and Pitch Tracking, \href{https://pfister.ee.duke.edu/courses/ece485/lab1.pdf}{\ul{https://pfister.ee.duke.edu/courses/ece485/lab1.pdf}}.
+
+\textbf{{[}2{]}} Digilent, Arty A7-35 Master XDC (Rev. D/E) \& Reference Manual, \href{https://github.com/Digilent/digilent-xdc/blob/master/Arty-A7-35-Master.xdc}{\ul{https://github.com/Digilent/digilent-xdc/blob/master/Arty-A7-35-Master.xdc}}.
+
+\textbf{{[}3{]}} AMD/Xilinx, 7 Series DSP48E1 Slice User Guide (UG479), \href{https://docs.amd.com/v/u/en-US/ug479_7Series_DSP48E1}{\ul{https://docs.amd.com/v/u/en-US/ug479\_7Series\_DSP48E1}}.
+
+\textbf{{[}4{]}} AMD/Xilinx, Block Memory Generator v8.4 Product Guide (PG058), \href{https://docs.amd.com/v/u/en-US/blk_mem_gen}{\ul{https://docs.amd.com/v/u/en-US/blk\_mem\_gen}}.
+
+\textbf{{[}5{]}} AMD/Xilinx, 7 Series XADC User Guide (UG480), \href{https://docs.amd.com/r/en-US/ug480_7Series_XADC}{\ul{https://docs.amd.com/r/en-US/ug480\_7Series\_XADC}}.
+
+\textbf{{[}6{]}} AMD/Xilinx, Divider Generator Product Guide (PG151), \href{https://docs.amd.com/v/u/en-US/pg151-div-gen}{\ul{https://docs.amd.com/v/u/en-US/pg151-div-gen}}.
+
+\clearpage
+\section*{PHỤ LỤC A: TỆP DỰ ÁN VÀ CÁCH TÁI LẬP KẾT QUẢ}
+\addcontentsline{toc}{section}{PHỤ LỤC A: TỆP DỰ ÁN VÀ CÁCH TÁI LẬP KẾT QUẢ}\label{phux1ee5-lux1ee5c-a-tux1ec7p-dux1ef1-uxe1n-vuxe0-cuxe1ch-tuxe1i-lux1eadp-kux1ebft-quux1ea3}
+
+\subsection{A.1 Các tệp cần đối chiếu}\label{a.1-cuxe1c-tux1ec7p-cux1ea7n-ux111ux1ed1i-chiux1ebfu}
+
+\textbf{Thiết kế phần cứng.} rtl/autocorr\_top.sv, rtl/uart\_rx.sv, rtl/uart\_tx.sv và constraints/arty\_a7\_35.xdc chứa thiết kế FPGA và gán chân Arty A7-35T.
+
+\textbf{Kiểm chứng.} tb/tb\_autocorr\_top.sv là testbench tự kiểm tra năm ca; tools/send\_frame.py tạo khung 512 mẫu, gửi qua USB-UART và đọc phản hồi sáu byte.
+
+\textbf{Tái lập Vivado.} scripts/create\_project.tcl, scripts/simulate.tcl, scripts/verify\_arty35.tcl và scripts/build\_bitstream.tcl dùng để tạo project, mô phỏng, triển khai và xuất bitstream. Bản bitstream đã dùng để thử kit là output/arty\_a7\_35\_autocorr\_verified.bit.
+
+\subsection{A.2 Các bước chạy lại}\label{a.2-cuxe1c-bux1b0ux1edbc-chux1ea1y-lux1ea1i}
+
+Tại thư mục gốc dự án, dùng Vivado 2022.1 để chạy lệnh sau. Kịch bản thực hiện mô phỏng, tổng hợp, triển khai, kiểm tra timing và tạo bitstream:
+
+\begin{quote}
+vivado -mode batch -source scripts\textbackslash verify\_arty35.tcl
+\end{quote}
+
+Sau khi nạp bitstream bằng Vivado Hardware Manager, xác định cổng COM của kit. Nếu máy chưa có pyserial, cài bằng lệnh python -m pip install pyserial. Thay COMx dưới đây bằng cổng thực tế:
+
+\begin{quote}
+python -m serial.tools.list\_ports
+
+python tools\textbackslash send\_frame.py COMx -\/-frequency 1000
+\end{quote}
+
+Lặp lại lệnh gửi mẫu với các giá trị -\/-frequency 250, 2000, 200, 0 và 750. Khung dữ liệu biểu diễn tần số lấy mẫu 16.000 mẫu/giây; UART truyền ở 115.200 baud. Trạng thái LED và sáu phản hồi đo trên kit được ghi ở Bảng 5.3.
+
+\subsection{A.3 Dấu vết kết quả}\label{a.3-dux1ea5u-vux1ebft-kux1ebft-quux1ea3}
+
+Kết quả XSim 5/5 ca và dạng sóng ở Chương 4; ảnh nạp kit, timing, tài nguyên và các ca đo UART ở Chương 5. Báo cáo gốc của lần kiểm chứng Vivado nằm tại build/verify\_timing.txt và build/verify\_utilization.txt. Với tín hiệu hằng, phản hồi status = 1, lag = 0, frequency = 0 nghĩa là không phát hiện chu kỳ; ca 750 Hz trả về 762 Hz do độ trễ được chọn theo số mẫu nguyên.
+
+\end{document}
